@@ -1,5 +1,7 @@
 # Phân Tích Các Yếu Tố Kinh Tế Vĩ Mô Liên Quan Đến Tỷ Lệ Thất Nghiệp Tại Các Quốc Gia Thu Nhập Thấp Và Trung Bình (LMICs)
 
+![World Bank WDI & ILO](https://img.shields.io/badge/Data-World%20Bank%20WDI%20%26%20ILO-1D4ED8?style=flat-square)
+
 **Tiếp cận từ thực nghiệm tương quan và định hướng suy luận nhân quả (2015–2025)**
 
 ---
