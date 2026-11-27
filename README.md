@@ -1,5 +1,3 @@
-![Uploading image.png…]()
-
 # Phân Tích Các Yếu Tố Kinh Tế Vĩ Mô Liên Quan Đến Tỷ Lệ Thất Nghiệp Tại Các Quốc Gia Thu Nhập Thấp Và Trung Bình (LMICs)
 
 **Tiếp cận từ thực nghiệm tương quan và định hướng suy luận nhân quả (2015–2025)**
