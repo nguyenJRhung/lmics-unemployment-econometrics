@@ -1,0 +1,68 @@
+SƠ ĐỒ LÀM VIỆC NHÓM & LUỒNG BÀN GIAO GIAI ĐOẠN 3 (24/11/2026 – 27/11/2026)
+Mục tiêu: Khóa sổ tồn đọng GĐ2 + Chạy Kiểm định Bền vững (Bảng 4.6 & 4.7) + Hoàn thành Bản thảo 5 Chương (Draft v1)
+
+[ĐẦU VÀO TỪ GĐ2 & QUY ƯỚC KHÓA SỔ ĐẦU GĐ3 (TỐI 24/11)]
+  ├─ Quy ước mẫu khóa sổ ngay đầu GĐ3: Giữ N=916 (data_model_df, T=7–11 năm [MWI còn 7 năm]) làm mẫu gốc cho Bảng 4.2–4.5 để bảo toàn luồng bàn giao GĐ2; đưa bộ chuẩn lịch N=915 (loại GMB 2017 lấy trễ 2014, GMB & MWI còn 7 năm) làm cột đối chứng bắt buộc tại Bảng 4.6. Không gọi lại WDI() online.
+  ├─ Kim Chi (Đã xong ~75%): Bang_4.1 (921 dòng, T=8–11 năm) + output_heatmap/ + Thu_hoach_GD2_KimChi.docx (đủ 4 hình nhúng, lưu tại 04_Docs/GĐ2/)
+  │    └─ (Đang hoãn 1–2 ngày do lỗi máy tính: Script 01_Chi_EDA_ThongKeMoTa.R & 3 ảnh tách rời 300 dpi)
+  ├─ Phi Hùng (Đã xong 100%): Script 02, Bang_4.2, 5 Kiểm định (Bảng 4.3), Hinh_B1–B3 (ánh xạ Hình 4.5–4.7), B_ban_giao.RData, Thu_hoach_GĐ2_PhiHung.docx
+  └─ Hoàng Dũng (Đã xong ~95%): Script 03, Bang_4.3_TWFE_Phan_nhom.txt (ánh xạ Bảng 4.5 trên báo cáo), C_ban_giao.RData, Thu_hoach_GĐ2_HoangDung.docx
+
+=====================================================================================================
+CHẶNG 1 (24/11 – Tối 25/11): TÁCH MỐC BÀN GIAO KHÔNG NGHẼN (16:00 -> 20:00 -> 22:00)
+=====================================================================================================
+
+  [Nhánh Kim Chi - Song song không nghẽn]
+  (24/11) Viết trước Chương 1, Chương 2 (chuẩn hóa giả thuyết cho đủ 7 biến + phân nhóm), Mục 3.1 (Bảng 3.1, 89 nước, T=8–11 -> 7–11) trên Google Docs 04_Docs/GĐ3/
+     │
+     ▼ (≤ 20:00 Thứ 4 - 25/11: Bổ sung file R/ảnh sau sửa máy)
+  Nộp 01_Chi_EDA_ThongKeMoTa.R + Hinh_4.1–4.3 (300 dpi) + Phụ lục A (89 nước, 6 khu vực) + Giải trình GMB 2017 & MWI ──► Mục 4.1–4.2
+
+  [Nhánh Phi Hùng - Hậu kiểm & Robustness Toàn mẫu (Hoàn thành sớm để không nghẽn Dũng)]
+  Nạp panel_clean_final (921) + data_model_df (916) + B_ban_giao.RData + C_ban_giao.RData
+     │
+     ▼ (≤ 16:00 Thứ 4 - 25/11)
+  Chạy 04_Hung_Robustness_Checks.R (5 phép thử Toàn mẫu):
+     (1) Chuẩn lịch N=915 sau loại GMB 2017 (lag_Trade -0.0306***, lag_log_GDP_pc -2.0723**);
+     (2) Đổi sang NY.GDP.PCAP.KD từ panel_clean_final trên giai đoạn 2016–2025 (N=832 do không có năm đệm 2014, đối chứng song song .CD N=832);
+     (3) Winsorize lag_Inflation 1%–99% Toàn mẫu (ngưỡng [-1.49%, 50.49%]);
+     (4) Loại năm COVID-19 (2020–2021) kèm kiểm soát siêu lạm phát >100% (tránh bẫy SDN 2022 mang biến trễ 2021 = 359.09% khi ZWE 2021 đã bị loại) & đối chiếu bỏ 2020–2022;
+     (5) Pesaran CD (pcdtest()) & Driscoll–Kraay SE (vcovSCC(), kèm cảnh báo T=11 << N=89 làm chệch giảm SE).
+     ├─► Xuất Bang_4.6_Robustness_Checks (.txt/.csv/.xlsx)
+     └─► Đóng gói D_ban_giao_robustness.RData ──────────────────────────┐ (Bàn giao ≤ 16:00 25/11 — tạo 6h đệm cho Dũng)
+                                                                          ▼
+  [Nhánh Hoàng Dũng - Bảng ghép 4.4, Hình 4.8 & Bảng 4.7 Độ nhạy Low / Tương tác]
+  Nạp B_ban_giao.RData + C_ban_giao.RData + D_ban_giao_robustness.RData ◄─┘
+     │
+     ▼ (≤ 22:00 Thứ 4 - 25/11)
+  Chạy 05_Dung_GhepBang_Robustness_TWFE.R
+     ├─► Xuất Bang_4.4_Doi_chieu_FEM_vs_TWFE.txt (Cột FEM Hùng cạnh Cột TWFE Dũng, giải thích R² within 0.1421 -> 0.0839)
+     ├─► Trích xuất chuỗi λ_t bằng fixef(model_twfe, effect = "time", type = "dfirst") (mốc 2015 = 0, 10 hệ số 2016–2025) ──► Hinh_4.8_Hieu_ung_nam_TWFE.png
+     └─► Xuất Bang_4.7_Do_nhay_Low_va_Tuong_tac (.csv/.xlsx): Độ nhạy Low income (G=13, 100% thuộc Sub-Saharan Africa, đối chiếu df = G-1 = 12 theo Cameron & Miller, 2015 với ngưỡng Winsorize Toàn mẫu 50.49% / lọc ≤100% / bỏ Sudan G=12) & kiểm định tương tác chênh lệch hệ số Low vs Middle (Gelman & Stern, 2006)
+
+=====================================================================================================
+CHẶNG 2 (26/11): TÁCH 3 KHUNG GIỜ RÕ RÀNG (VIẾT ≤ 18:00 -> GHÉP & CHUẨN HÓA ≤ 21:00 -> THU HOẠCH ≤ 23:00)
+=====================================================================================================
+  Khung chung: BaoCao_NCKH_LMICs_ToanVan_5Chuong_BanThaoChung.docx -> Drive 04_Docs/GĐ3/ (https://drive.google.com/drive/folders/197jNSYPjjvRlDNnuPXRld5URf8QU5a-_)
+
+  [Khung 1 — Viết chuyên môn song song (≤ 18:00 Thứ 5 - 26/11)]
+  ├─ Kim Chi (≤ 18:00 26/11): Chương 1, Chương 2, Mục 3.1 (Bảng 3.1), Mục 4.1 & 4.2 (Bảng 4.1, Hình 4.1–4.4) & Phụ lục A
+  ├─ Phi Hùng (≤ 18:00 26/11): Mục 3.2, Mục 4.3 & 4.4 (Bảng 4.2, Bảng 4.3 [5 kiểm định], Hình 4.5–4.7 [từ Hinh_B1–B3]) & Phụ lục B
+  └─ Hoàng Dũng (≤ 18:00 26/11): Mục 3.3 (phương trình TWFE bỏ β_0 dư thừa, chuẩn hóa λ_2015=0), Mục 4.5 & 4.6 (Bảng 4.4, Bảng 4.5 [từ Bang_4.3_TWFE_Phan_nhom], Bảng 4.6, Bảng 4.7, Hình 4.8) + Toàn bộ Chương 5
+       │
+       ▼ [Khung 2 — Chuẩn hóa Bảng biểu, Tóm tắt & Khóa sổ Draft v1 (18:00 – 21:00 Thứ 5 - 26/11)]
+  ├─ Phi Hùng (18:00 – 21:00): Chuẩn hóa định dạng 3 đường ngang cho toàn bộ 8 bảng (Bảng 3.1, 4.1–4.7) & đối soát khớp 100% số liệu R
+  └─ Hoàng Dũng (18:00 – 21:00): Viết Tóm tắt/Abstract, rà mạch nối Chương 1–5 + APA 7th -> Xuất chốt BaoCao_ToanVan_5Chuong_Draft1.docx vào 04_Docs/GĐ3/ lúc 21:00
+       │
+       ▼ [Khung 3 — Đọc chéo Draft v1 & Nộp Thu hoạch tư duy hệ thống GĐ3 (21:00 – 23:00 Thứ 5 - 26/11)]
+  └─ Cả 3 thành viên (≤ 23:00 26/11): Đọc Draft v1 đã khóa sổ để hoàn thiện và nộp Thu_hoach_GĐ3_KimChi.docx, Thu_hoach_GĐ3_PhiHung.docx,
+     Thu_hoach_GĐ3_HoangDung.docx vào 04_Docs/GĐ3/ (trả lời Bộ 4 câu hỏi tư duy hệ thống tại Mục 2.1.C / 2.2.C / 2.3.C của MotaGĐ3.docx)
+
+=====================================================================================================
+CHẶNG 3 (Thứ 6 - 27/11/2026): HỌP NGHIỆM THU GĐ3 & PHẢN BIỆN CHÉO (PEER REVIEW)
+=====================================================================================================
+
+  [Họp 27/11 theo Agenda Nội dung cuộc họp 27-11.docx]
+    ├─ Nghiệm thu tồn đọng GĐ2 (3 ảnh tách rời + Script 01 của Chi) & Robustness/Độ nhạy (Bảng 4.4, 4.6, 4.7, Hình 4.8)
+    ├─ Bảo vệ miệng từng phần + Bộ 4 câu hỏi tư duy hệ thống GĐ3 & Chất vấn chéo 3 chiều trên Draft v1
+    └─ Chốt danh sách chỉnh sửa → Chuyển sang GĐ4 (Hoàn thiện cuối & Gửi GVHD Thầy Phó Kim Hùng duyệt)

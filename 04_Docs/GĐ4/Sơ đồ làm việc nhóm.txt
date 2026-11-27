@@ -1,0 +1,85 @@
+SƠ ĐỒ LÀM VIỆC NHÓM & LUỒNG BÀN GIAO GIAI ĐOẠN 4 (SAU HỌP 27/11/2026 – 05/2027)
+Mục tiêu kép:
+  - Pha GĐ4A (28/11 – 20/12/2026): Hoàn thiện Báo cáo NCKHSV >= 9.5/10 trình GVHD Thầy Phó Kim Hùng (trước kỳ thi HK1)
+  - Pha GĐ4B (01/2027 – 05/2027): Sửa góp ý GVHD + Chạy System GMM & CCEP (Script 09) + Bảo vệ Hội đồng + Nộp Tạp chí Quốc tế (Scopus Q1–Q2)
+
+=====================================================================================================
+[CỔNG ĐẦU VÀO TỪ GĐ3 — NGHIỆM THU NGÀY 27/11/2026]
+=====================================================================================================
+  ├─ Bộ dữ liệu khóa sổ bất biến: panel_clean_final.RData (N=921, 89 nước, .KD) & data_model_df.RData (N=916, 89 nước, .CD)
+  ├─ Mã nguồn & Kết quả GĐ1–GĐ3 (00–05): Bảng 3.1, 4.1–4.7; Hình 4.1–4.8; B_ban_giao, C_ban_giao, D_ban_giao
+  ├─ Bản thảo & Biên bản: BaoCao_ToanVan_5Chuong_Draft1.docx + Danh sách lỗi/góp ý chốt tại cuộc họp 27/11/2026
+  └─ Quy tắc vàng GĐ4:
+       (1) Cô lập ngay thư mục bản thảo cũ `Project Antigravity` (88 nước, N=968) để chống copy nhầm số liệu.
+       (2) Tuyệt đối không phá hỏng data_model_df (N=916); mọi biến mới chỉ được phép left_join vào tập mở rộng riêng.
+       (3) Giữ kỷ luật chống nhồi nhét phương pháp; tách luồng song song để Kim Chi không làm nút cổ chai kỹ thuật.
+
+=====================================================================================================
+PHA GĐ4A — HOÀN THIỆN BÁO CÁO NCKHSV >= 9.5/10 TRÌNH GVHD (28/11/2026 – 20/12/2026)
+=====================================================================================================
+
+CHẶNG 4A.1 (28/11 – 03/12/2026 | Hạn chốt: 20:00 Thứ 5 – 03/12): HẬU KIỂM GĐ3 & DỮ LIỆU MỞ RỘNG
+  ├─ [Kim Chi - Song song không nghẽn]
+  │    ├─ Sửa tồn đọng Ch.1, Ch.2, Mục 3.1, 4.1–4.2 theo biên bản họp 27/11 (rà sạch dấu vết 88 nước/N=968).
+  │    └─ Viết 06_Chi_CoChe_DuLieu_MoRong.R: Tải 4 biến cơ chế WDI (SL.EMP.VULN.ZS, SL.UEM.1524.ZS, SL.UEM.TOTL.FE.ZS, SL.UEM.TOTL.MA.ZS)
+  │       cho 89 mã iso3c (2015–2025) -> left_join vào data_model_df giữ nguyên 916 dòng
+  │       └──► Handoff: 01_Data/data_extended_mechanisms.RData/.csv (<= 20:00 03/12) ──┐
+  │                                                                                     ▼
+  ├─ [Phi Hùng]                                                                   [Hoàng Dũng]
+  │    ├─ Cô lập/đánh dấu ARCHIVE thư mục Project Antigravity; sửa Mục 3.2, 4.3–4.4.
+  │    ├─ Tạo E_balanced_panel.RData (2015–2024, loại 2025 còn 51 nước + tập cân đối CIPS) ──► Handoff (<= 20:00 03/12)
+  │    └─ Vẽ Hinh_2.1_DAG_Nhan_Dang_Nhan_Qua.png (300 dpi) bằng R.
+  └─ [Hoàng Dũng]
+       └─ Tổng hợp Checklist sửa lỗi từ họp 27/11 + Dựng sẵn khung Mục 4.7 & 4.8 trên Google Docs 04_Docs/GĐ4/.
+
+CHẶNG 4A.2 (04/12 – 11/12/2026 | Hạn bàn giao: Hùng <= 18:00 11/12; Dũng <= 22:00 11/12): GÓI NÂNG CẤP TINH GỌN
+  ├─ [Kim Chi]
+  │    ├─ Thống kê mô tả 4 biến cơ chế theo 3 nhóm thu nhập & vẽ đồ thị phi chính thức/thanh niên (300 dpi).
+  │    └─ Nâng cấp Ch.2 (lý thuyết khu vực phi chính thức, Okun bất đối xứng, diễn giải DAG Hình 2.1), Bảng 3.1 & Phụ lục A.
+  │
+  ├─ [Phi Hùng — Script 07_Hung_ThamDinh_TheHe2_va_DoNhay.R (<= 18:00 11/12)]
+  │    ├─ (1) Pesaran CIPS (2007) kiểm tra tính dừng + đối chứng sai phân bậc 1 (Delta U trên Delta X_{t-1});
+  │    ├─ (2) Đối chứng Balanced Sub-panel 2015–2024 (chứng minh không lệch chọn mẫu năm 2025);
+  │    ├─ (3) Wild Cluster Bootstrap (B=9,999, trọng số Webb, dự phòng CR2) cho Low (G=13) & Bảng 4.7;
+  │    ├─ (4) Wooldridge Lead Test (X_{i,t+1}) kiểm tra tác động ngược;
+  │    └─ (5) Phân tích Độ nhạy Biến ẩn sensemakr (RV_q, Oster delta*, Hình 4.9 Contour Plot 300 dpi)
+  │       ├──► Xuất Bang_4.8_Kiem_Chung_Nhan_Qua_va_The_He_2 (.txt/.csv/.xlsx) + Hinh_4.9
+  │       └──► Handoff: F_ban_giao_GD4A_Hung.RData (<= 18:00 11/12) ──┐
+  │                                                                      ▼
+  └─ [Hoàng Dũng — Script 08_Dung_CoChe_BatDoiXung_va_LocalProjections.R (<= 22:00 11/12)]
+       ├─ (1) Cơ chế truyền dẫn (Bảng 4.9): TWFE trên Thất nghiệp chung vs Vulnerable (Phi chính thức) vs Thanh niên vs Nữ/Nam;
+       ├─ (2) Bất đồng nhất sâu & Okun Bất đối xứng (Bảng 4.10): Tách 3 tầng Low/Lower-Middle/Upper-Middle + Region x Year FE
+       │      + tách pha GDP tăng/giảm (Wald test H0: beta+ = beta-);
+       └─ (3) Panel Local Projections (Jordà 2005, h=0..3): Đồ thị IRF đa kỳ Hinh_4.10_Local_Projections_IRF.png (300 dpi, CI 90/95%)
+          └──► Xuất Bang_4.9, Bang_4.10, Hinh_4.10 + G_ban_giao_GD4A_Dung.RData.
+
+CHẶNG 4A.3 (12/12 – 20/12/2026): TÍCH HỢP DRAFT V2, PHẢN BIỆN GIẢ LẬP REFEREE #2 & NỘP GVHD
+  ├─ (12/12 – 16/12) Viết tích hợp song song trên Google Docs 04_Docs/GĐ4/:
+  │    ├─ Kim Chi : Hoàn thiện Ch.1, Ch.2 (DAG + Cơ chế), Mục 3.1, 4.1–4.2, Phụ lục A.
+  │    ├─ Phi Hùng: Viết Mục 3.2.4, Mục 4.7 (Bảng 4.8 & Hình 4.9) & Phụ lục B (pipeline 00–08).
+  │    └─ Hoàng Dũng: Viết Mục 3.3 mở rộng, Mục 4.8 (Bảng 4.9–4.10 & Hình 4.10) & nâng cấp Ch.5 gắn trực tiếp bằng chứng cơ chế.
+  ├─ (17/12 – 18/12) Chuẩn hóa & Khóa sổ Draft v2:
+  │    ├─ Phi Hùng : Chuẩn hóa 100% 11 Bảng (Bảng 3.1, 4.1–4.10) theo 3 đường ngang, 4 chữ số thập phân, đối soát khớp R.
+  │    └─ Hoàng Dũng: Cập nhật Abstract (Việt + Anh), rà mạch nối Ch.1–5, chuẩn APA 7th -> Xuất BaoCao_NCKH_LMICs_ToanVan_Draft2_TrinhGVHD.docx.
+  ├─ (Thứ 7 – 19/12/2026) Họp phản biện giả lập Referee #2 (kiểm 7 tiêu chí quốc tế + rà sạch dấu vết số liệu cũ).
+  └─ (Chủ nhật – 20/12/2026) Gửi chính thức Draft v2 cho GVHD Thầy Phó Kim Hùng (trước cao điểm thi HK1).
+
+=====================================================================================================
+PHA GĐ4B — SỬA GVHD, SYSTEM GMM + CCEP QUỐC TẾ & BẢO VỆ HỘI ĐỒNG (01/2027 – 05/2027)
+*(Chủ động né lịch thi HK1 cuối 12/2026 – giữa 01/2027 và kỳ nghỉ Tết Nguyên Đán tháng 02/2027)*
+=====================================================================================================
+
+CHẶNG 4B.1 (20/01 – 31/03/2027): SỬA THEO GVHD & ĐỘNG HỌC / THẾ HỆ 2 NÂNG CAO (Script 09)
+  ├─ Kim Chi  : Chỉnh sửa Ch.1–2 theo góp ý GVHD + Ma trận 30 bài Scopus Q1–Q2 (2015–2026) + Soạn Response Letter GVHD.
+  ├─ Phi Hùng : Script 09 (Phần 1) — Two-step System GMM (Windmeijer SE, collapse=TRUE, công cụ < 89, AR(1)/AR(2), Hansen J, Biên Bond 2002).
+  └─ Hoàng Dũng: Script 09 (Phần 2) — Pesaran CCEP / Interactive FE diệt Pesaran CD (p > 0.10) + Hợp nhất Draft v3.
+
+CHẶNG 4B.2 (01/04 – 10/05/2027): ĐÓNG GÓI NGHIỆM THU NCKHSV >= 9.5/10 (CẤP KHOA 05/2027 & TRƯỜNG 07/2027)
+  ├─ Kim Chi  : Slide bảo vệ (20–22 slide, 300 dpi) + 8 câu Q&A (Lý thuyết/Dữ liệu) + Hồ sơ hành chính nộp Khoa.
+  ├─ Phi Hùng : Replication Package 1 chạm (run_all.R, 00–09, sessionInfo(), README.md, MD5) + 9 câu Q&A (Kinh tế lượng).
+  └─ Hoàng Dũng: Kịch bản thuyết trình 15 phút + 8 câu Q&A (TWFE/Cơ chế/Chính sách) + Điều phối 2 buổi Mock Defense.
+
+CHẶNG 4B.3 (Song song 04/2027 – 06/2027): CHUYỂN THỂ TIẾNG ANH & NỘP TẠP CHÍ QUỐC TẾ (CÙNG GVHD)
+  ├─ Kim Chi  : Section 1 & Section 2 tiếng Anh (~1.800 từ) + Chuẩn hóa DOI/BibTeX.
+  ├─ Phi Hùng : Section 3 & Section 4.1–4.3 (~2.800 từ) + Online Appendix + Bảng chuẩn LaTeX/Word quốc tế.
+  └─ Hoàng Dũng: Abstract (200 từ), Highlights, Section 4.4–4.5 & Section 5 (~2.400 từ) + Cover Letter -> Nộp Scopus Q1–Q2.

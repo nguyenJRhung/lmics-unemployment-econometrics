@@ -1,0 +1,50 @@
+BẢNG 4.7. Độ nhạy nhóm thu nhập thấp và kiểm định tương tác Low–Middle
+Các p-value mô hình Low dùng t(G-1); kiểm định tương tác dùng t(88) với 89 cụm quốc gia.
+
+Phần A. Kiểm tra độ nhạy nhóm Low
+                   Specification           Variable                             Label      Estimate  Cluster_SE      p_value   N Clusters df
+                Low_baseline_G13     lag_GDP_growth             Tăng trưởng GDP (t-1) -0.0575460470 0.029015010 7.069154e-02 128       13 12
+                Low_baseline_G13      lag_Inflation                Lạm phát CPI (t-1) -0.0196475352 0.002230425 1.384187e-06 128       13 12
+                Low_baseline_G13            lag_FDI             FDI ròng (% GDP, t-1)  0.0035779557 0.039935372 9.300881e-01 128       13 12
+                Low_baseline_G13          lag_Trade     Độ mở thương mại (% GDP, t-1) -0.0063134334 0.009642421 5.249767e-01 128       13 12
+                Low_baseline_G13    lag_Female_LFPR            Tham gia LLLĐ nữ (t-1) -0.0246007055 0.051668314 6.425349e-01 128       13 12
+                Low_baseline_G13 lag_Credit_private     Tín dụng tư nhân (% GDP, t-1) -0.1047774650 0.070731497 1.642905e-01 128       13 12
+                Low_baseline_G13     lag_log_GDP_pc Log GDP bình quân đầu người (t-1)  0.8632593874 0.942905863 3.779438e-01 128       13 12
+ Low_calendar_valid_excl_GMB2017     lag_GDP_growth             Tăng trưởng GDP (t-1) -0.0614791111 0.032556244 8.338014e-02 127       13 12
+ Low_calendar_valid_excl_GMB2017      lag_Inflation                Lạm phát CPI (t-1) -0.0196808003 0.002272626 1.655125e-06 127       13 12
+ Low_calendar_valid_excl_GMB2017            lag_FDI             FDI ròng (% GDP, t-1) -0.0004191082 0.043583897 9.924856e-01 127       13 12
+ Low_calendar_valid_excl_GMB2017          lag_Trade     Độ mở thương mại (% GDP, t-1) -0.0056469379 0.009568989 5.660513e-01 127       13 12
+ Low_calendar_valid_excl_GMB2017    lag_Female_LFPR            Tham gia LLLĐ nữ (t-1) -0.0235058807 0.052161667 6.602865e-01 127       13 12
+ Low_calendar_valid_excl_GMB2017 lag_Credit_private     Tín dụng tư nhân (% GDP, t-1) -0.1018002910 0.073410136 1.907444e-01 127       13 12
+ Low_calendar_valid_excl_GMB2017     lag_log_GDP_pc Log GDP bình quân đầu người (t-1)  0.8214119170 0.982465384 4.194514e-01 127       13 12
+       Low_winsor_fullsample_q99     lag_GDP_growth             Tăng trưởng GDP (t-1) -0.0536556632 0.027782458 7.740936e-02 128       13 12
+       Low_winsor_fullsample_q99      lag_Inflation                Lạm phát CPI (t-1) -0.0388609555 0.014177928 1.789992e-02 128       13 12
+       Low_winsor_fullsample_q99            lag_FDI             FDI ròng (% GDP, t-1)  0.0132500937 0.046897245 7.823478e-01 128       13 12
+       Low_winsor_fullsample_q99          lag_Trade     Độ mở thương mại (% GDP, t-1)  0.0135368957 0.018740013 4.839179e-01 128       13 12
+       Low_winsor_fullsample_q99    lag_Female_LFPR            Tham gia LLLĐ nữ (t-1)  0.0031684644 0.054944329 9.549632e-01 128       13 12
+       Low_winsor_fullsample_q99 lag_Credit_private     Tín dụng tư nhân (% GDP, t-1) -0.0728991066 0.091678922 4.419666e-01 128       13 12
+       Low_winsor_fullsample_q99     lag_log_GDP_pc Log GDP bình quân đầu người (t-1)  1.7989811455 1.398814081 2.226779e-01 128       13 12
+            Low_inflation_le_100     lag_GDP_growth             Tăng trưởng GDP (t-1) -0.0565758562 0.027959528 6.587898e-02 126       13 12
+            Low_inflation_le_100      lag_Inflation                Lạm phát CPI (t-1) -0.0272067346 0.010811870 2.708885e-02 126       13 12
+            Low_inflation_le_100            lag_FDI             FDI ròng (% GDP, t-1)  0.0039840126 0.039981462 9.222703e-01 126       13 12
+            Low_inflation_le_100          lag_Trade     Độ mở thương mại (% GDP, t-1) -0.0053830531 0.010397821 6.140714e-01 126       13 12
+            Low_inflation_le_100    lag_Female_LFPR            Tham gia LLLĐ nữ (t-1) -0.0231002148 0.051806388 6.636116e-01 126       13 12
+            Low_inflation_le_100 lag_Credit_private     Tín dụng tư nhân (% GDP, t-1) -0.1007444083 0.069547049 1.730773e-01 126       13 12
+            Low_inflation_le_100     lag_log_GDP_pc Log GDP bình quân đầu người (t-1)  0.6110488858 1.142998183 6.026899e-01 126       13 12
+             Low_excluding_Sudan     lag_GDP_growth             Tăng trưởng GDP (t-1) -0.0787185232 0.030033578 2.378543e-02 120       12 11
+             Low_excluding_Sudan      lag_Inflation                Lạm phát CPI (t-1) -0.0259226250 0.010284443 2.844682e-02 120       12 11
+             Low_excluding_Sudan            lag_FDI             FDI ròng (% GDP, t-1)  0.0108250395 0.038540624 7.840201e-01 120       12 11
+             Low_excluding_Sudan          lag_Trade     Độ mở thương mại (% GDP, t-1) -0.0044302031 0.011235720 7.008991e-01 120       12 11
+             Low_excluding_Sudan    lag_Female_LFPR            Tham gia LLLĐ nữ (t-1) -0.0199193024 0.050310434 6.997297e-01 120       12 11
+             Low_excluding_Sudan lag_Credit_private     Tín dụng tư nhân (% GDP, t-1) -0.0943817206 0.062706450 1.604511e-01 120       12 11
+             Low_excluding_Sudan     lag_log_GDP_pc Log GDP bình quân đầu người (t-1) -0.4763649911 0.963301160 6.306715e-01 120       12 11
+
+Phần B. Kiểm định tương tác Low trừ Middle
+           Variable                             Label Difference_Low_minus_Middle  Cluster_SE      p_value   N Clusters df
+     lag_GDP_growth             Tăng trưởng GDP (t-1)                -0.071129210 0.038564198 6.848411e-02 916       89 88
+      lag_Inflation                Lạm phát CPI (t-1)                -0.018545655 0.002013604 1.514983e-14 916       89 88
+            lag_FDI             FDI ròng (% GDP, t-1)                -0.005243578 0.043119157 9.034878e-01 916       89 88
+          lag_Trade     Độ mở thương mại (% GDP, t-1)                 0.023008266 0.014961914 1.276883e-01 916       89 88
+    lag_Female_LFPR            Tham gia LLLĐ nữ (t-1)                -0.048610194 0.071600251 4.989760e-01 916       89 88
+ lag_Credit_private     Tín dụng tư nhân (% GDP, t-1)                -0.057359647 0.096826250 5.551035e-01 916       89 88
+     lag_log_GDP_pc Log GDP bình quân đầu người (t-1)                 4.104598247 1.118072502 4.136262e-04 916       89 88

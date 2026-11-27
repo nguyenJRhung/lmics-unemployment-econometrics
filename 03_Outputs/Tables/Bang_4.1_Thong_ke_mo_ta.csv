@@ -1,0 +1,33 @@
+﻿"Nhom","Bien","Ten_cot","N","Mean","SD","Min","Max"
+"Toàn mẫu","Thất nghiệp","Unemployment",921,7.783,6.299,0.119,34.007
+"Toàn mẫu","Tăng trưởng GDP","GDP_growth",921,3.365,4.767,-32.909,37.508
+"Toàn mẫu","GDP bình quân đầu người (ln)","ln_GDP_pc",921,7.919,0.87,5.904,9.673
+"Toàn mẫu","Lạm phát","Inflation",921,7.496,25.473,-4.455,557.202
+"Toàn mẫu","FDI ròng","FDI",921,3.091,4.611,-37.173,34.418
+"Toàn mẫu","Độ mở thương mại","Trade",921,75.002,38.654,2.699,320.939
+"Toàn mẫu","Lao động nữ","Female_LFPR",921,50.218,16.32,10.885,83.249
+"Toàn mẫu","Tín dụng tư nhân","Credit_private",921,41.332,32.19,3.208,194.313
+"Low income","Thất nghiệp","Unemployment",129,4.883,3.475,0.376,15.775
+"Low income","Tăng trưởng GDP","GDP_growth",129,4.076,2.944,-7.138,12.222
+"Low income","GDP bình quân đầu người (ln)","ln_GDP_pc",129,6.558,0.311,5.904,7.168
+"Low income","Lạm phát","Inflation",129,12.799,36.893,-4.455,359.093
+"Low income","FDI ròng","FDI",129,4.374,5.686,-0.874,32.752
+"Low income","Độ mở thương mại","Trade",129,51.869,21.707,2.699,135.275
+"Low income","Lao động nữ","Female_LFPR",129,60.709,15.117,14.452,83.249
+"Low income","Tín dụng tư nhân","Credit_private",129,14.86,7.403,3.236,32.053
+"Lower middle income","Thất nghiệp","Unemployment",380,7.926,6.681,0.119,27.701
+"Lower middle income","Tăng trưởng GDP","GDP_growth",380,3.56,4.56,-20.522,31.726
+"Lower middle income","GDP bình quân đầu người (ln)","ln_GDP_pc",380,7.538,0.467,6.617,8.471
+"Lower middle income","Lạm phát","Inflation",380,9.099,32.391,-2.431,557.202
+"Lower middle income","FDI ròng","FDI",380,2.366,4.71,-29.944,34.418
+"Lower middle income","Độ mở thương mại","Trade",380,73.945,44.927,15.885,320.939
+"Lower middle income","Lao động nữ","Female_LFPR",380,48.025,19.031,14.609,82.568
+"Lower middle income","Tín dụng tư nhân","Credit_private",380,33.823,24.485,3.208,132.817
+"Upper middle income","Thất nghiệp","Unemployment",412,8.56,6.374,0.597,34.007
+"Upper middle income","Tăng trưởng GDP","GDP_growth",412,2.963,5.351,-32.909,37.508
+"Upper middle income","GDP bình quân đầu người (ln)","ln_GDP_pc",412,8.697,0.376,7.855,9.673
+"Upper middle income","Lạm phát","Inflation",412,4.358,6.328,-1.7,72.309
+"Upper middle income","FDI ròng","FDI",412,3.358,4,-37.173,17.449
+"Upper middle income","Độ mở thương mại","Trade",412,83.219,33.164,24.32,186.676
+"Upper middle income","Lao động nữ","Female_LFPR",412,48.956,12.264,10.885,72.897
+"Upper middle income","Tín dụng tư nhân","Credit_private",412,56.546,35.291,5.812,194.313

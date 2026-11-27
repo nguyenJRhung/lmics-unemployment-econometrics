@@ -1,0 +1,12 @@
+# R session & IDE artifacts (giữ lại *.RData phục vụ tái lập dữ liệu khóa sổ và bàn giao)
+.Rhistory
+.Rapp.history
+.Rproj.user/
+.Ruserdata
+
+# Shortcuts & Windows/macOS temp files
+*.lnk
+~$*.docx
+~$*.xlsx
+.DS_Store
+Thumbs.db

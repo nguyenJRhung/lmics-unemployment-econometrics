@@ -1,0 +1,87 @@
+Link Drive lưu trữ dữ liệu (Thư mục gốc): https://drive.google.com/drive/folders/19YOCnVU8AKhOy5nIUMNYG7L0B1SJs2lQ?usp=sharing
+Link thư mục 04_Docs/ trên Google Drive   : https://drive.google.com/drive/folders/1tDrnKq9UEoShCoQlvbQPlzIwCSSdaLom
+Link thư mục 04_Docs/GĐ2/                  : https://drive.google.com/drive/folders/1c-jMxa6LBVOLJLYtYygXDSj56QBbItTo
+Link thư mục 04_Docs/GĐ3/                  : https://drive.google.com/drive/folders/197jNSYPjjvRlDNnuPXRld5URf8QU5a-_
+Link thư mục 04_Docs/GĐ4/                  : [Khởi tạo thư mục GĐ4/ trong 04_Docs/ sau cuộc họp nghiệm thu GĐ3 ngày 27/11/2026]
+
+CẢNH BÁO QUAN TRỌNG ĐẦU GĐ4:
+  - Thư mục cũ `Project Antigravity/Scienctific-Research-Project/` chứa bản nháp lỗi thời (88 nước, N=968, hệ số cũ).
+  - Tuyệt đối CHỈ sử dụng dữ liệu khóa sổ và mã nguồn chuẩn dưới cấu trúc NCKH_LMICs_Unemployment/ (89 nước, N=921 / N=916 / N=915).
+
+NCKH_LMICs_Unemployment/
+│
+├── 01_Data/                                  <-- NƠI CHỨA DỮ LIỆU [KHÓA SỔ GĐ1–GĐ3 + MỞ RỘNG MÔ-ĐUN GĐ4]
+│   ├── panel_clean_final.csv/.xlsx/.RData    [GĐ1–GĐ2 - BẤT BIẾN] (921 dòng, 89 quốc gia, T=8–11 năm, cấp năm t, mã .KD; EDA)
+│   ├── data_model_df.csv/.xlsx/.RData        [GĐ1–GĐ2 - BẤT BIẾN] (916 dòng, 89 quốc gia, T=7–11 năm [MWI còn 7 năm], trễ t-1, mã .CD)
+│   ├── coverage_table.csv/.xlsx              [GĐ1 - BẤT BIẾN] Phân tích độ bao phủ 8 chỉ báo WDI trên 1.441 dòng gốc
+│   ├── data_extended_mechanisms.RData/.csv   [GĐ4A - Mới, Chi <= 03/12] Ghép trái theo (iso3c, year) 4 biến cơ chế WDI
+│   │                                         (SL.EMP.VULN.ZS, SL.UEM.1524.ZS, SL.UEM.TOTL.FE.ZS, SL.UEM.TOTL.MA.ZS); giữ đủ 916 dòng gốc
+│   └── E_balanced_panel.RData                [GĐ4A - Mới, Hùng <= 03/12] Tập con 2015–2024 (loại 2025 còn 51 nước) & tập cân đối CIPS
+│
+├── 02_Scripts/                               <-- NƠI CHỨA MÃ NGUỒN R (ĐÁNH SỐ NỐI TIẾP 00–09 + RUN_ALL)
+│   ├── 00_TienIch_XuatExcel.R                [GĐ3 - Đã có] Hàm tiện ích ghi_csv_chuan() & xuat_excel_chuan()
+│   ├── Lọc dữ liệu GĐ1.R                     [GĐ1 - Lưu trữ] Tải 2015–2025 (.KD) & lọc panel_clean_final (921)
+│   ├── real data economic - input - NEW.R    [GĐ1 - Lưu trữ] Tải 2014–2025 (.CD) & tạo 7 biến trễ t-1 -> data_model_df (916)
+│   ├── Các mô hình GĐ1.R                     [GĐ1 - Lưu trữ] Khung mô hình cơ sở GĐ1 (OLS/FEM/REM)
+│   ├── Heatmap_tuong_quan.R                  [GĐ2 - Đã có] Ma trận tương quan & VIF (Kim Chi)
+│   ├── 01_Chi_EDA_ThongKeMoTa.R              [GĐ2/GĐ3] Thống kê mô tả Bảng 4.1, Hình 4.1–4.3 & Phụ lục A (Kim Chi)
+│   ├── 02_Hung_MoHinh_Baseline.R             [GĐ2 - Đã xong] OLS, FEM, REM, 5 kiểm định (Bảng 4.3) & Cluster-SE (Bảng 4.2)
+│   ├── 03_Dung_MoHinh_TWFE_PhanNhom.R        [GĐ2 - Đã xong] TWFE 2 chiều Toàn mẫu & Low/Middle income (Bảng 4.5)
+│   ├── 04_Hung_Robustness_Checks.R           [GĐ3 - Đã xong] 5 phép thử Robustness Toàn mẫu -> Bảng 4.6 & D_ban_giao
+│   ├── 05_Dung_GhepBang_Robustness_TWFE.R    [GĐ3] Bảng 4.4 (FEM vs TWFE), Hình 4.8 (chuỗi lambda_t) & Bảng 4.7
+│   ├── 06_Chi_CoChe_DuLieu_MoRong.R          [GĐ4A - Mới, Chi <= 03/12] Tải 4 biến cơ chế WDI & ghép chuẩn 89 nước -> data_extended_mechanisms
+│   ├── 07_Hung_ThamDinh_TheHe2_va_DoNhay.R   [GĐ4A - Mới, Hùng <= 11/12] CIPS, sai phân bậc 1, Balanced 15–24, Wild Bootstrap, Lead test, sensemakr
+│   ├── 08_Dung_CoChe_BatDoiXung_va_LocalProjections.R [GĐ4A - Mới, Dũng <= 11/12] Cơ chế (Bảng 4.9), 3 tầng + Region x Year + Okun bất đối xứng (Bảng 4.10), LP IRF (Hình 4.10)
+│   ├── 09_Hung_Dung_SystemGMM_va_CCEP.R      [GĐ4B - Mới, 01–03/2027] Two-step System GMM (Bond bounds) & Pesaran CCEP / IFE diệt CD
+│   └── run_all.R                             [GĐ4B - Replication Package] Chạy tái lập 1 chạm toàn bộ pipeline 00–09 + xuất sessionInfo()
+│
+├── 03_Outputs/                               <-- NƠI XUẤT BẢNG & HÌNH ẢNH (MỞ RỘNG BẢNG 4.8–4.10 & HÌNH 2.1, 4.9–4.10)
+│   ├── Tables/
+│   │   ├── Bang_4.1_Thong_ke_mo_ta.csv/.xlsx                      [GĐ2 -> Bảng 4.1] (N=921)
+│   │   ├── Bang_4.2_Baseline_stargazer.txt/.html                  [GĐ2 -> Bảng 4.2] (N=916)
+│   │   ├── Bang_Tom_tat_5_kiem_dinh.csv/.xlsx                     [GĐ2 -> Bảng 4.3]
+│   │   ├── Bang_4.4_Doi_chieu_FEM_vs_TWFE.txt                     [GĐ3 -> Bảng 4.4]
+│   │   ├── Bang_4.3_TWFE_Phan_nhom.txt                            [GĐ2 -> Bảng 4.5 trên báo cáo]
+│   │   ├── Bang_4.6_Robustness_Checks.txt/.csv/.xlsx              [GĐ3 -> Bảng 4.6]
+│   │   ├── Bang_4.7_Do_nhay_Low_va_Tuong_tac.csv/.xlsx            [GĐ3 -> Bảng 4.7]
+│   │   ├── Bang_4.8_Kiem_Chung_Nhan_Qua_va_The_He_2.txt/.csv/.xlsx [GĐ4A -> Bảng 4.8] CIPS, Sai phân bậc 1, Balanced, Wild Bootstrap, Lead Test, sensemakr (Hùng)
+│   │   ├── Bang_4.9_Co_Che_Lao_Dong_Mo_Rong.txt/.csv/.xlsx        [GĐ4A -> Bảng 4.9] TWFE trên Vulnerable, Youth, Female, Male UEM (Dũng)
+│   │   ├── Bang_4.10_Phan_Tang_RegionYear_Okun_BatDoiXung.txt/.csv/.xlsx [GĐ4A -> Bảng 4.10] 3 tầng thu nhập, Region x Year FE, Okun bất đối xứng (Dũng)
+│   │   └── Bang_QuocTe_SystemGMM_CCEP.txt/.csv/.xlsx              [GĐ4B -> Bảng Quốc tế] Two-step System GMM (Bond bounds) & CCEP (Hùng & Dũng)
+│   │
+│   ├── Figures/                              (Ảnh xuất R chuẩn 300 dpi)
+│   │   ├── Hinh_2.1_DAG_Nhan_Dang_Nhan_Qua.png                    [GĐ4A -> Hình 2.1] Sơ đồ DAG nhận dạng nhân quả & vị trí biến ẩn (Hùng)
+│   │   ├── Hinh_4.1_Xu_huong_that_nghiep.png                      [GĐ2/3 -> Hình 4.1]
+│   │   ├── Hinh_4.2_Phan_tan_Okun.png                             [GĐ2/3 -> Hình 4.2]
+│   │   ├── Hinh_4.3_Phan_tan_Phillips.png                         [GĐ2/3 -> Hình 4.3]
+│   │   ├── Hinh_4.4_Heatmap_tuong_quan.png                        [GĐ2 -> Hình 4.4]
+│   │   ├── Hinh_B1_So_sanh_OLS_REM_FEM.png                        [GĐ2 -> Hình 4.5]
+│   │   ├── Hinh_B2_So_sanh_FEM_Standard_vs_ClusterSE.png          [GĐ2 -> Hình 4.6]
+│   │   ├── Hinh_B3_Chan_doan_khuyet_tat_FEM.png                   [GĐ2 -> Hình 4.7]
+│   │   ├── Hinh_4.8_Hieu_ung_nam_TWFE.png                         [GĐ3 -> Hình 4.8]
+│   │   ├── Hinh_4.9_Do_Nhay_Bien_An_Sensemakr.png                 [GĐ4A -> Hình 4.9] Contour Plot sensemakr cho lag_Trade & lag_log_GDP_pc (Hùng)
+│   │   └── Hinh_4.10_Local_Projections_IRF.png                    [GĐ4A -> Hình 4.10] Đồ thị IRF đa kỳ h=0..3 kèm KTC 90% & 95% (Dũng)
+│   │
+│   ├── output_heatmap/                       [GĐ2 - Đã có từ Kim Chi]
+│   │
+│   └── Handoff_RData/                        (Các tệp bàn giao nội bộ .RData)
+│       ├── B_ban_giao_mo_hinh_baseline.RData [GĐ2 - Hùng]
+│       ├── C_ban_giao_TWFE_subsample.RData   [GĐ2 - Dũng]
+│       ├── D_ban_giao_robustness.RData       [GĐ3 - Hùng]
+│       ├── E_balanced_panel.RData            [GĐ4A - Hùng <= 03/12] Tập 2015–2024 & tập cân đối CIPS
+│       ├── F_ban_giao_GD4A_Hung.RData        [GĐ4A - Hùng <= 11/12] Kết quả CIPS, Wild Bootstrap, Lead Test, sensemakr
+│       └── G_ban_giao_GD4A_Dung.RData        [GĐ4A - Dũng <= 11/12] Kết quả Cơ chế, 3 tầng, Region x Year, Okun bất đối xứng, LP
+│
+└── 04_Docs/                                  <-- TÀI LIỆU, BÁO CÁO & HỒ SƠ QUA CÁC GIAI ĐOẠN
+    ├── GĐ2/                                  [ĐÃ KHÓA SỔ]
+    ├── GĐ3/                                  [ĐANG HOÀN TẤT — Họp nghiệm thu 27/11/2026]
+    └── GĐ4/                                  <-- TÀI LIỆU, BÁO CÁO TRÌNH GVHD, SLIDE & BẢN THẢO QUỐC TẾ
+        ├── MotaGĐ4.docx                      Kế hoạch chi tiết GĐ4 (tương đương bản đang xem)
+        ├── Ke_Hoach_GD4_Chi_Tiet.md          Bản Markdown gốc kèm sơ đồ Mermaid & công thức đầy đủ
+        ├── Sơ đồ làm việc nhóm.txt           Luồng phối hợp & mốc bàn giao GĐ4A – GĐ4B
+        ├── Cấu trúc thư lưu trữ Data.txt     Cây thư mục chuẩn GĐ4
+        ├── BaoCao_NCKH_LMICs_ToanVan_Draft2_TrinhGVHD.docx  [GĐ4A - Chốt 18/12, gửi Thầy Phó Kim Hùng 20/12/2026]
+        ├── Response_Letter_GVHD.docx         [GĐ4B - Chi soạn giải trình góp ý Thầy Phó Kim Hùng]
+        ├── BaoCao_NCKH_LMICs_Final_HoiDong.docx [GĐ4B - Chốt nộp nghiệm thu Khoa cuối 05/2027]
+        ├── Slide_BaoVe_NCKH_LMICs.pptx       [GĐ4B - Chi thiết kế, Bộ 25 câu Q&A kèm kịch bản 15 phút]
+        └── English_Manuscript_IMRaD.docx     [GĐ4B - Bản thảo tiếng Anh 6.500–8.000 từ + Online Appendix + Cover Letter nộp Scopus Q1–Q2]

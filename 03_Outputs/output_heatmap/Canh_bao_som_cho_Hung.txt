@@ -1,0 +1,14 @@
+CẢNH BÁO SỚM ĐA CỘNG TUYẾN - GĐ2 (Kim Chi gửi Phi Hùng)
+Dữ liệu: panel_clean_final, 921 quan sát đủ 7 biến giải thích.
+
+1) Cặp tương quan dương lớn nhất : ln_GDP_pc - Credit (r = 0.520)
+2) Cặp tương quan âm mạnh nhất   : ln_GDP_pc - FLFP (r = -0.216)
+3) Cặp có |r| lớn nhất           : ln_GDP_pc - Credit (r = 0.520)
+4) Cặp có |r| nhỏ nhất (gần 0)   : GDP_growth - FLFP (r = -0.000)
+
+5) KHÔNG có cặp nào vượt ngưỡng |r| >= 0.8. Chưa thấy dấu hiệu đa cộng tuyến nghiêm trọng giữa các cặp biến.
+6) Không có cặp nào ở mức 0.7-0.8.
+
+7) VIF lớn nhất: ln_GDP_pc = 1.49 (Ổn (<5)). Chỉ số điều kiện (condition index) = 2.03.
+File đính kèm: Heatmap_tuong_quan.png, Bang_VIF.csv, Cac_cap_bien_xep_theo_tuong_quan.csv.
+

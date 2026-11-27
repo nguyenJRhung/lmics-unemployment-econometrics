@@ -1,0 +1,77 @@
+Link Drive lưu trữ dữ liệu (Thư mục gốc): https://drive.google.com/drive/folders/19YOCnVU8AKhOy5nIUMNYG7L0B1SJs2lQ?usp=sharing
+Link thư mục 04_Docs/ trên Google Drive   : https://drive.google.com/drive/folders/1tDrnKq9UEoShCoQlvbQPlzIwCSSdaLom
+Link thư mục 04_Docs/GĐ2/                  : https://drive.google.com/drive/folders/1c-jMxa6LBVOLJLYtYygXDSj56QBbItTo
+Link thư mục 04_Docs/GĐ3/                  : https://drive.google.com/drive/folders/197jNSYPjjvRlDNnuPXRld5URf8QU5a-_
+
+NCKH_LMICs_Unemployment/
+│
+├── 01_Data/                                  <-- NƠI CHỨA DỮ LIỆU [ĐÃ KHÓA SỔ TỪ GĐ1–GĐ2, KHÔNG GỌI LẠI WDI() ONLINE]
+│   ├── panel_clean_final.csv/.xlsx           (921 dòng, 89 quốc gia, T=8–11 năm - cấp độ năm t, dùng NY.GDP.PCAP.KD; EDA)
+│   ├── panel_clean_final.RData               (921 dòng - nạp trực tiếp vào RStudio, không có năm đệm 2014)
+│   ├── data_model_df.csv/.xlsx               (916 dòng, 89 quốc gia, T=7–11 năm [MWI còn 7 năm] - biến trễ t-1, dùng NY.GDP.PCAP.CD)
+│   ├── data_model_df.RData                   (916 dòng - khóa làm mẫu hồi quy gốc; đối chứng chuẩn lịch N=915 [bỏ GMB 2017] tại Bảng 4.6)
+│   └── coverage_table.csv/.xlsx              (Bảng phân tích độ bao phủ 8 chỉ báo WDI trên 1.441 dòng gốc)
+│
+├── 02_Scripts/                               <-- NƠI CHỨA MÃ NGUỒN R
+│   ├── 00_TienIch_XuatExcel.R                [GĐ3 - Đã có] Hàm tiện ích ghi_csv_chuan() & xuat_excel_chuan()
+│   ├── Lọc dữ liệu GĐ1.R                     [GĐ1 - Lưu trữ] Tải 2015–2025 (.KD) & lọc panel_clean_final (921) + coverage_table
+│   ├── real data economic - input - NEW.R    [GĐ1 - Lưu trữ] Tải 2014–2025 (.CD) & tạo 7 biến trễ t-1 -> data_model_df (916)
+│   ├── Các mô hình GĐ1.R                     [GĐ1 - Lưu trữ] Khung mô hình cơ sở GĐ1 (OLS/FEM/REM)
+│   ├── Heatmap_tuong_quan.R                  [GĐ2 - Đã có] Ma trận tương quan & VIF (Kim Chi)
+│   ├── 01_Chi_EDA_ThongKeMoTa.R              [GĐ2 - Chờ Chi bổ sung ≤25/11 20:00] Tính Mean/SD, vẽ Hinh_4.1–4.3 & Phụ lục A
+│   ├── 02_Hung_MoHinh_Baseline.R             [GĐ2 - Đã xong] OLS, FEM, REM, 5 kiểm định (Bảng 4.3) & Cluster-SE (Bảng 4.2)
+│   ├── 03_Dung_MoHinh_TWFE_PhanNhom.R        [GĐ2 - Đã xong] TWFE 2 chiều Toàn mẫu & Low/Middle income (Bảng 4.5)
+│   ├── 04_Hung_Robustness_Checks.R           [GĐ3 - Mới, ≤25/11 16:00] 5 phép thử Robustness Toàn mẫu -> Bảng 4.6 & D_ban_giao
+│   └── 05_Dung_GhepBang_Robustness_TWFE.R    [GĐ3 - Mới, ≤25/11 22:00] Ghép Bảng 4.4 (FEM vs TWFE), chuỗi λ_t (Hình 4.8) & Bảng 4.7 (độ nhạy Low df=12 + tương tác Low vs Middle)
+│
+├── 03_Outputs/                               <-- NƠI XUẤT CÁC BẢNG & HÌNH ẢNH (ÁNH XẠ THỨ TỰ CHUẨN BẢNG 3.1, 4.1–4.7 & HÌNH 4.1–4.8)
+│   ├── Tables/                               (Chứa file bảng số liệu)
+│   │   ├── Bang_4.1_Thong_ke_mo_ta.csv/.xlsx [GĐ2 - Đã có -> Bảng 4.1] Sản phẩm Script 01 của Kim Chi (N=921)
+│   │   ├── Bang_4.2_Baseline_stargazer.txt   [GĐ2 - Đã có -> Bảng 4.2] Bảng 4 cột OLS/REM/FEM/FEM Cluster-SE (Hùng, N=916)
+│   │   ├── Bang_4.2_Baseline_stargazer.html  [GĐ2 - Đã có -> Bảng 4.2] Bản HTML Bảng 4.2
+│   │   ├── Bang_4.2_So_sanh_FEM_Standard_vs_Cluster.csv/.xlsx [GĐ2 - Đã có] So sánh tỷ lệ nở SE trên FEM
+│   │   ├── Bang_Tom_tat_5_kiem_dinh.csv/.xlsx [GĐ2 - Đã có -> Bảng 4.3] F-test, BP-LM, Hausman, BP, Wooldridge
+│   │   ├── Bang_Kiem_tra_Da_cong_tuyen_VIF_Bien_tre.csv/.xlsx [GĐ2 - Đã có] Kiểm chứng VIF biến trễ 916 dòng
+│   │   ├── Bang_4.4_Doi_chieu_FEM_vs_TWFE.txt[GĐ3 - Mới -> Bảng 4.4] Ghép FEM 1 chiều (Hùng) vs TWFE 2 chiều (Dũng)
+│   │   ├── Bang_4.3_TWFE_Phan_nhom.txt       [GĐ2 - Đã có -> Bảng 4.5 trên báo cáo] TWFE Toàn mẫu / Low / Middle (Dũng)
+│   │   ├── Bang_4.6_Robustness_Checks.txt/.csv/.xlsx [GĐ3 - Mới -> Bảng 4.6] 5 phép thử Robustness Toàn mẫu (N=915, .KD N=832, Winsor 1–99%, bỏ COVID + lọc ≤100%, Pesaran CD / Driscoll-Kraay SE)
+│   │   └── Bang_4.7_Do_nhay_Low_va_Tuong_tac.csv/.xlsx [GĐ3 - Mới -> Bảng 4.7] Độ nhạy Low (G=13, df=12, Winsor 50.49% / ≤100% / bỏ SDN) & kiểm định tương tác Low vs Middle (Dũng)
+│   │
+│   ├── Figures/                              (Chứa ảnh biểu đồ độ phân giải cao .png 300 dpi — đánh số liên tục Hình 4.1–4.8 trên báo cáo)
+│   │   ├── Hinh_4.1_Xu_huong_that_nghiep.png [GĐ2 - Chờ Chi ≤25/11 20:00 -> Hình 4.1] Xu hướng 2015–2025 & đỉnh 2020 (8.58%)
+│   │   ├── Hinh_4.2_Phan_tan_Okun.png        [GĐ2 - Chờ Chi ≤25/11 20:00 -> Hình 4.2] Scatter GDP_growth vs Unemployment
+│   │   ├── Hinh_4.3_Phan_tan_Phillips.png    [GĐ2 - Chờ Chi ≤25/11 20:00 -> Hình 4.3] Scatter Inflation vs Unemployment
+│   │   ├── Hinh_4.4_Heatmap_tuong_quan.png   [GĐ2 - Đã có -> Hình 4.4] Ma trận tương quan 7 biến giải thích (300 dpi)
+│   │   ├── Hinh_B1_So_sanh_OLS_REM_FEM.png   [GĐ2 - Đã có -> Hình 4.5 trên báo cáo] So sánh hệ số 3 mô hình cơ sở (Hùng)
+│   │   ├── Hinh_B2_So_sanh_FEM_Standard_vs_ClusterSE.png [GĐ2 - Đã có -> Hình 4.6 trên báo cáo] Mở rộng CI 95% Cluster-SE (Hùng)
+│   │   ├── Hinh_B3_Chan_doan_khuyet_tat_FEM.png [GĐ2 - Đã có -> Hình 4.7 trên báo cáo] Chẩn đoán khuyết tật & đỉnh phần dư 2020 (+0.77%)
+│   │   └── Hinh_4.8_Hieu_ung_nam_TWFE.png    [GĐ3 - Mới -> Hình 4.8] Chuỗi hiệu ứng năm λ_t 2016–2025 với mốc tham chiếu 2015 = 0, trích bằng fixef(model_twfe, effect="time", type="dfirst") (Dũng)
+│   │
+│   ├── output_heatmap/                       [GĐ2 - Đã có từ Kim Chi]
+│   │   ├── Canh_bao_som_cho_Hung.txt         (Báo cáo tiền kiểm |r|_max = 0.520, VIF_max = 1.49)
+│   │   ├── Tong_hop_Tuong_quan_va_VIF.xlsx   (Workbook 8 sheet tổng hợp toàn bộ ma trận tương quan & VIF)
+│   │   ├── Heatmap_tuong_quan.png & Heatmap_tuong_quan_within_BO_SUNG.png
+│   │   └── Bang_VIF.csv, Bang_VIF_within.csv, Ma_tran_*.csv, Tuong_quan_voi_Unemployment.csv
+│   │
+│   └── Handoff_RData/                        (Chứa các file .RData bàn giao nội bộ)
+│       ├── B_ban_giao_mo_hinh_baseline.RData [GĐ2 - Đã có] Hùng bàn giao (model_fem, cov_cluster_fem, tinh_cluster_se, formula_model)
+│       ├── C_ban_giao_TWFE_subsample.RData   [GĐ2 - Đã có] Dũng đóng gói TWFE Full/Low/Middle
+│       └── D_ban_giao_robustness.RData       [GĐ3 - Mới, ≤25/11 16:00] Hùng bàn giao kết quả 5 phép thử Robustness Toàn mẫu
+│
+└── 04_Docs/                                  <-- NƠI CHỨA KẾ HOẠCH, THU HOẠCH & BÁO CÁO TRÊN DRIVE (CHIA 2 NHÁNH GĐ2 & GĐ3)
+    ├── GĐ2/                                  <-- TÀI LIỆU & BÀI THU HOẠCH GIAI ĐOẠN 2 [ĐÃ KHÓA SỔ]
+    │   ├── MotaGĐ2_1.docx                    [GĐ2 - Lưu trữ] Kế hoạch Giai đoạn 2
+    │   ├── Thu_hoach_GD2_KimChi.docx         [GĐ2 - Đã nộp] Thu hoạch kỹ thuật GĐ2 của Chi (~75%, nhúng 4 hình EDA — phân biệt rõ tên với Thu_hoach_GĐ3_KimChi.docx!)
+    │   ├── Thu_hoach_GĐ2_PhiHung.docx        [GĐ2 - Đã nộp] Thu hoạch kỹ thuật GĐ2 của Hùng (+ Giai_thich_chuyen_sau_PhiHung_BanCaNhan.docx)
+    │   └── Thu_hoach_GĐ2_HoangDung.docx      [GĐ2 - Đã nộp] Thu hoạch TWFE & hậu kiểm GMB 2017 của Dũng
+    │
+    └── GĐ3/                                  <-- KẾ HOẠCH, BẢN THẢO 5 CHƯƠNG & THU HOẠCH GIAI ĐOẠN 3
+        ├── MotaGĐ3.docx                      [GĐ3 - Đã cập nhật logic] Kế hoạch GĐ3 (kèm Bộ 4 câu hỏi tư duy hệ thống & lộ trình tách giờ không nghẽn)
+        ├── Nội dung cuộc họp 27-11.docx      [GĐ3 - Đã cập nhật logic] Khung chương trình họp nghiệm thu 27/11
+        ├── Cấu trúc thư lưu trữ Data.txt     [GĐ3 - Đã cập nhật logic] Tài liệu mô tả cây thư mục Drive & ánh xạ Bảng 3.1, 4.1–4.7 / Hình 4.1–4.8
+        ├── Sơ đồ làm việc nhóm.txt           [GĐ3 - Đã cập nhật logic] Sơ đồ luồng phối hợp tách mốc bàn giao 16:00 -> 22:00 (25/11) & 18:00 -> 21:00 -> 23:00 (26/11)
+        ├── BaoCao_NCKH_LMICs_ToanVan_5Chuong_BanThaoChung.docx [GĐ3 - Đã cập nhật logic] Khung báo cáo 5 chương chuẩn thứ tự Bảng 3.1, 4.1–4.7 & Hình 4.1–4.8
+        ├── Thu_hoach_GĐ3_KimChi.docx         [GĐ3 - Chờ nộp ≤26/11 23:00] Trả lời Bộ 4 câu hỏi tư duy hệ thống GĐ3 (Chi)
+        ├── Thu_hoach_GĐ3_PhiHung.docx        [GĐ3 - Chờ nộp ≤26/11 23:00] Trả lời Bộ 4 câu hỏi tư duy hệ thống GĐ3 (Hùng)
+        ├── Thu_hoach_GĐ3_HoangDung.docx      [GĐ3 - Chờ nộp ≤26/11 23:00] Trả lời Bộ 4 câu hỏi tư duy hệ thống GĐ3 (Dũng)
+        └── BaoCao_ToanVan_5Chuong_Draft1.docx [GĐ3 - Chờ chốt ≤26/11 21:00] Bản thảo toàn văn xuất chốt để cả nhóm đọc làm thu hoạch GĐ3 (21:00–23:00) trước họp 27/11

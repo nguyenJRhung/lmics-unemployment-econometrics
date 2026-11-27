@@ -1,0 +1,8 @@
+﻿Bien_tre,Ten_tieng_Viet,Bien_goc_Chi,VIF_Pooled_Hung_916,Tol_Pooled_Hung_916,VIF_Within_FEM_916,Tol_Within_FEM_916,VIF_Pooled_Chi_921,Tolerance_Chi_921,VIF_Within_Chi_921,Danh_gia
+lag_log_GDP_pc,Log GDP bình quân đầu người (t-1),ln_GDP_pc,1.473,0.679,1.09,0.917,1.49,0.671,1.225,An toàn (< 5) -> Giữ nguyên biến
+lag_Credit_private,Tín dụng tư nhân (t-1),Credit,1.415,0.707,1.079,0.927,1.435,0.697,1.095,An toàn (< 5) -> Giữ nguyên biến
+lag_Trade,Độ mở thương mại (t-1),Trade,1.224,0.817,1.139,0.878,1.229,0.813,1.198,An toàn (< 5) -> Giữ nguyên biến
+lag_FDI,Dòng vốn FDI ròng (t-1),FDI,1.113,0.899,1.044,0.958,1.11,0.901,1.041,An toàn (< 5) -> Giữ nguyên biến
+lag_Female_LFPR,Tham gia LLLĐ nữ (t-1),FLFP,1.061,0.942,1.056,0.947,1.073,0.932,1.069,An toàn (< 5) -> Giữ nguyên biến
+lag_Inflation,Lạm phát CPI (t-1),Inflation,1.044,0.958,1.02,0.98,1.051,0.951,1.017,An toàn (< 5) -> Giữ nguyên biến
+lag_GDP_growth,Tăng trưởng GDP (t-1),GDP_growth,1.025,0.976,1.187,0.842,1.025,0.976,1.21,An toàn (< 5) -> Giữ nguyên biến

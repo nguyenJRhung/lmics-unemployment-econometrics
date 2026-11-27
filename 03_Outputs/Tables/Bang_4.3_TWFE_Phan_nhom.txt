@@ -1,0 +1,48 @@
+BẢNG 4.3. TWFE PHÂN NHÓM THU NHẬP
+Đầu vào: data_model_df.csv
+Số quan sát Full/Low/Middle: 916/128/788.
+Middle gộp Lower middle income và Upper middle income.
+Các cột lag_* được lấy nguyên từ input; script không tạo lại hoặc kiểm tra năm nguồn của lag.
+
+
+TWFE: Full, Low income, Middle income
+============================================================================================
+                                               Dependent variable:                          
+                     -----------------------------------------------------------------------
+                                                Unemployment (%)                            
+                              Full                     Low                   Middle         
+                               (1)                     (2)                     (3)          
+--------------------------------------------------------------------------------------------
+lag_GDP_growth               -0.0190                -0.0575*                 -0.0137        
+                            (0.0122)                (0.0290)                (0.0121)        
+                                                                                            
+lag_Inflation                -0.0034               -0.0196***                0.0029         
+                            (0.0069)                (0.0022)                (0.0019)        
+                                                                                            
+lag_FDI                      -0.0051                 0.0036                  -0.0039        
+                            (0.0135)                (0.0399)                (0.0141)        
+                                                                                            
+lag_Trade                  -0.0308***                -0.0063               -0.0326***       
+                            (0.0115)                (0.0096)                (0.0121)        
+                                                                                            
+lag_Female_LFPR              0.0245                  -0.0246                 0.0213         
+                            (0.0413)                (0.0517)                (0.0481)        
+                                                                                            
+lag_Credit_private           -0.0009                 -0.1048                 0.0031         
+                            (0.0176)                (0.0707)                (0.0183)        
+                                                                                            
+lag_log_GDP_pc              -2.0671**                0.8633                -2.5139***       
+                            (0.8447)                (0.9429)                (0.8446)        
+                                                                                            
+--------------------------------------------------------------------------------------------
+Country FE                     Yes                     Yes                     Yes          
+Year FE                        Yes                     Yes                     Yes          
+Country clusters               89                      13                      76           
+SE                        HC1 / country           HC1 / country           HC1 / country     
+t-test df (residual)           810                     98                      695          
+Observations                   916                     128                     788          
+R2                           0.0839                  0.4424                  0.1013         
+============================================================================================
+Note:                                                       * p<0.10; ** p<0.05; *** p<0.01.
+                       SE: Arellano HC1, country clusters; t(df.residual); within R-squared.
+                                                            Low-income country clusters: 13.

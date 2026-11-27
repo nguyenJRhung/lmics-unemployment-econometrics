@@ -1,0 +1,6 @@
+﻿Kiem_dinh,Muc_dich,Gia_thuyet_H0,Loai_thong_ke,Gia_tri_thong_ke,Bac_tu_do,P_value_chinh_xac,P_value_hien_thi,Quyet_dinh_5pct,Ket_luan
+1. F-test (Chow Test),Chọn mô hình: Pooled OLS vs FEM,Không có tác động cố định riêng của từng quốc gia,F,152.3416,"df1=88, df2=820",0,< 2.2e-16,Bác bỏ H0 (p < 0.05),Chọn FEM (tồn tại đặc thù riêng giữa các quốc gia)
+2. Breusch-Pagan LM Test,Chọn mô hình: Pooled OLS vs REM,Không có tác động ngẫu nhiên giữa các quốc gia,Chi-square,3260.0028,df=1,0,< 2.2e-16,Bác bỏ H0 (p < 0.05),Chọn REM tốt hơn Pooled OLS
+3. Hausman Test,Chọn mô hình: FEM vs REM,Đặc thù quốc gia không tương quan với biến giải thích (REM nhất quán),Chi-square,314.7489,df=7,4.273700240443162e-64,< 2.2e-16,Bác bỏ H0 (p < 0.05),CHỌN FEM (REM bị chệch do tương quan nội sinh với đặc thù quốc gia)
+4. Breusch-Pagan Test,Chẩn đoán: Phương sai sai số thay đổi,Phương sai sai số đồng nhất (Homoskedasticity),BP (Chi-square),68.7291,df=7,2.6679230352223238e-12,2.668e-12,Bác bỏ H0 (p < 0.05),Có khuyết tật Phương sai sai số thay đổi -> Cần Cluster-Robust SE
+5. Breusch-Godfrey / Wooldridge Test,Chẩn đoán: Tự tương quan chuỗi bậc 1,Không có tự tương quan chuỗi trong sai số bảng,Chi-square,367.5044,df=7,2.1996214346763251e-75,< 2.2e-16,Bác bỏ H0 (p < 0.05),Có khuyết tật Tự tương quan chuỗi -> Cần Cluster-Robust SE

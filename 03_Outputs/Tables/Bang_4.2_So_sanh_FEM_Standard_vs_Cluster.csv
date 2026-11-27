@@ -1,0 +1,8 @@
+﻿Bien_so,Ten_tieng_Viet,Estimate,SE_Standard,SE_Cluster,Ty_le_no_SE_pct,p_Standard,p_Cluster,Sao_Standard,Sao_Cluster
+lag_GDP_growth,Tăng trưởng GDP (t-1),-0.0233,0.0115,0.0141,22.4,0.04335,0.09871,**,*
+lag_Inflation,Lạm phát CPI (t-1),-0.0036,0.0022,0.0073,226.2,0.1112,0.6251,Không,Không
+lag_FDI,Dòng vốn FDI ròng (t-1),-0.0072,0.0145,0.014,-3.8,0.6191,0.6052,Không,Không
+lag_Trade,Độ mở thương mại (t-1),-0.0304,0.0051,0.0102,101,3.201e-9,0.002988,***,***
+lag_Female_LFPR,Tham gia LLLĐ nữ (t-1),0.0231,0.0217,0.0425,95.4,0.2877,0.5864,Không,Không
+lag_Credit_private,Tín dụng tư nhân (t-1),-0.0024,0.0071,0.0152,114.6,0.7309,0.8727,Không,Không
+lag_log_GDP_pc,Log GDP bình quân đầu người (t-1),-2.2577,0.3019,0.7398,145,1.943e-13,0.002349,***,***
