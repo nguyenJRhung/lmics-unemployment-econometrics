@@ -1,0 +1,15 @@
+"Specification","Variable","Label","Difference_Low_minus_Middle","Cluster_SE","p_value","N","Clusters","df"
+"Separate year effects by income group (primary)","lag_GDP_growth","Tăng trưởng GDP (t-1)",-0.0438626248661475,0.0310728306527659,0.161591801997441,916,89,88
+"Separate year effects by income group (primary)","lag_Inflation","Lạm phát CPI (t-1)",-0.0225019895631085,0.00290894597020438,1.60252238450052e-11,916,89,88
+"Separate year effects by income group (primary)","lag_FDI","FDI ròng (% GDP, t-1)",0.00751487903968302,0.0418259618275919,0.857824555536676,916,89,88
+"Separate year effects by income group (primary)","lag_Trade","Độ mở thương mại (% GDP, t-1)",0.0262962464816928,0.0154565291729801,0.0924170171395102,916,89,88
+"Separate year effects by income group (primary)","lag_Female_LFPR","Tham gia LLLĐ nữ (t-1)",-0.0459496633907681,0.0702979486814712,0.515047107300772,916,89,88
+"Separate year effects by income group (primary)","lag_Credit_private","Tín dụng tư nhân (% GDP, t-1)",-0.10788478530671,0.0720976558809161,0.138135222467892,916,89,88
+"Separate year effects by income group (primary)","lag_log_GDP_pc","Log GDP bình quân đầu người (t-1)",3.37716686424962,1.26059346794671,0.00881129319091217,916,89,88
+"Common year effects (comparison)","lag_GDP_growth","Tăng trưởng GDP (t-1)",-0.0711292097492289,0.0385641981663964,0.0684841099040043,916,89,88
+"Common year effects (comparison)","lag_Inflation","Lạm phát CPI (t-1)",-0.0185456551891734,0.0020136035223667,1.51498316231837e-14,916,89,88
+"Common year effects (comparison)","lag_FDI","FDI ròng (% GDP, t-1)",-0.00524357844499811,0.0431191574112026,0.9034877666768,916,89,88
+"Common year effects (comparison)","lag_Trade","Độ mở thương mại (% GDP, t-1)",0.0230082655325663,0.0149619137511956,0.127688265172227,916,89,88
+"Common year effects (comparison)","lag_Female_LFPR","Tham gia LLLĐ nữ (t-1)",-0.0486101940762487,0.0716002513574275,0.498975964947087,916,89,88
+"Common year effects (comparison)","lag_Credit_private","Tín dụng tư nhân (% GDP, t-1)",-0.0573596467601038,0.0968262502689836,0.5551034558407,916,89,88
+"Common year effects (comparison)","lag_log_GDP_pc","Log GDP bình quân đầu người (t-1)",4.1045982473311,1.11807250173221,0.000413626180635602,916,89,88

@@ -9,6 +9,7 @@ suppressPackageStartupMessages({
   library(lmtest)
   library(dplyr)
   library(ggplot2)
+  library(sandwich)
 })
 
 root <- normalizePath(getwd(), winslash = "/")
@@ -101,6 +102,7 @@ fit_panel <- function(df) {
   list(model = model, vc = vc, ct = ct, G = length(unique(df$iso3c)), N = nobs(model))
 }
 lowfits <- lapply(datasets, fit_panel)
+middle_fit <- fit_panel(dat %>% filter(income != "Low income"))
 sens_rows <- do.call(rbind, lapply(names(lowfits), function(nm) {
   z <- lowfits[[nm]]
   data.frame(Specification = nm, Variable = vars, Label = unname(labels[vars]),
@@ -110,25 +112,47 @@ sens_rows <- do.call(rbind, lapply(names(lowfits), function(nm) {
     N = z$N, Clusters = z$G, df = max(1, z$G - 1), stringsAsFactors = FALSE)
 }))
 
-# Pooled TWFE with Low x regressors; interaction estimates test coefficient differences.
+# Pooled TWFE interactions test Low-Middle slope differences. The primary
+# specification allows year effects to differ by income group, matching the
+# separate subgroup models in Table 4.5. Common year effects are retained as a comparison.
 dat$low_group <- as.integer(dat$income == "Low income")
 int_fml <- as.formula(paste("Unemployment ~ low_group +", paste(vars, collapse = " + "), "+",
                            paste(paste0("low_group:", vars), collapse = " + ")))
+dat$year_factor <- factor(as.character(dat$year), levels = as.character(sort(unique(dat$year))))
 pd_all <- pdata.frame(dat[order(dat$iso3c, dat$year), ], index = c("iso3c", "year"), drop.index = FALSE)
-int_model <- plm(int_fml, data = pd_all, model = "within", effect = "twoways")
-int_vc <- cluster_vcov(int_model)
 int_cluster_count <- length(unique(dat$iso3c))
-int_ct <- coeftest(int_model, vcov. = int_vc, df = int_cluster_count - 1)
-int_rows <- data.frame(Variable = vars, Label = unname(labels[vars]),
-  Difference_Low_minus_Middle = vapply(vars, function(v) int_ct[paste0("low_group:", v), "Estimate"], numeric(1)),
-  Cluster_SE = vapply(vars, function(v) int_ct[paste0("low_group:", v), "Std. Error"], numeric(1)),
-  p_value = vapply(vars, function(v) int_ct[paste0("low_group:", v), "Pr(>|t|)"], numeric(1)),
-  N = nobs(int_model), Clusters = int_cluster_count, df = int_cluster_count - 1)
+int_common_model <- plm(int_fml, data = pd_all, model = "within", effect = "twoways")
+int_separate_year_fml <- as.formula(paste(paste(deparse(int_fml), collapse = " "), "+ low_group:year_factor"))
+int_separate_year_model <- plm(int_separate_year_fml, data = pd_all, model = "within", effect = "twoways")
+interaction_rows <- function(model, specification) {
+  vc <- cluster_vcov(model)
+  ct <- coeftest(model, vcov. = vc, df = int_cluster_count - 1)
+  interaction_term <- function(v) {
+    candidates <- c(paste0(v, ":low_group"), paste0("low_group:", v))
+    found <- candidates[candidates %in% rownames(ct)]
+    if (!length(found)) stop("Missing interaction coefficient for ", v, " in ", specification)
+    found[1]
+  }
+  data.frame(Specification = specification, Variable = vars, Label = unname(labels[vars]),
+    Difference_Low_minus_Middle = vapply(vars, function(v) ct[interaction_term(v), "Estimate"], numeric(1)),
+    Cluster_SE = vapply(vars, function(v) ct[interaction_term(v), "Std. Error"], numeric(1)),
+    p_value = vapply(vars, function(v) ct[interaction_term(v), "Pr(>|t|)"], numeric(1)),
+    N = nobs(model), Clusters = int_cluster_count, df = int_cluster_count - 1,
+    stringsAsFactors = FALSE)
+}
+int_rows_separate_year <- interaction_rows(int_separate_year_model, "Separate year effects by income group (primary)")
+int_rows_common_year <- interaction_rows(int_common_model, "Common year effects (comparison)")
+int_rows <- rbind(int_rows_separate_year, int_rows_common_year)
+# The separate-year interaction model must reproduce the standalone subgroup slopes.
+int_sep_coefs <- coef(int_separate_year_model)
+stopifnot(max(abs(int_sep_coefs[vars] - coef(middle_fit$model)[vars])) < 1e-8)
+stopifnot(max(abs(int_sep_coefs[vars] + int_rows_separate_year$Difference_Low_minus_Middle -
+                   coef(lowfits$Low_baseline_G13$model)[vars])) < 1e-8)
 sens_out <- data.frame(Panel = "Low-income sensitivity", Specification = sens_rows$Specification,
   Variable = sens_rows$Variable, Label = sens_rows$Label, Estimate = sens_rows$Estimate,
   Cluster_SE = sens_rows$Cluster_SE, p_value = sens_rows$p_value, N = sens_rows$N,
   Clusters = sens_rows$Clusters, df = sens_rows$df)
-interaction_out <- data.frame(Panel = "Low minus Middle interaction", Specification = "Pooled TWFE interaction",
+interaction_out <- data.frame(Panel = "Low minus Middle interaction", Specification = int_rows$Specification,
   Variable = int_rows$Variable, Label = int_rows$Label, Estimate = int_rows$Difference_Low_minus_Middle,
   Cluster_SE = int_rows$Cluster_SE, p_value = int_rows$p_value, N = int_rows$N,
   Clusters = int_rows$Clusters, df = int_rows$df)
@@ -136,33 +160,68 @@ table47 <- rbind(sens_out, interaction_out)
 write.csv(table47, file.path(out_dir, "Tables/Bang_4.7_Do_nhay_Low_va_Tuong_tac.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 write.csv(int_rows, file.path(out_dir, "Tables/Bang_4.7_Kiem_dinh_tuong_tac.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 
-# Hinh 4.8: normalized time effects relative to 2015 (zero).
-eff <- fixef(models$TWFE, effect = "time", type = "dfirst")
-eff_df <- data.frame(year = as.integer(names(eff)), estimate = as.numeric(eff))
-if (!2015L %in% eff_df$year) eff_df <- rbind(data.frame(year = 2015L, estimate = 0), eff_df)
-eff_df <- eff_df[order(eff_df$year), ]
+# Hinh 4.8: year-dummy effects relative to 2015 (zero).
+# The panel is unbalanced. Extracting separate year effects with fixef.plm()
+# does not reproduce the LSDV year-dummy contrasts in this sample, so estimate
+# the identical TWFE specification with country and year indicators directly.
+dat$year_factor <- factor(as.character(dat$year), levels = as.character(sort(unique(dat$year))))
+time_formula <- as.formula(paste("Unemployment ~", paste(vars, collapse = " + "),
+                                 "+ factor(iso3c) + year_factor"))
+time_lm <- lm(time_formula, data = dat)
+time_vcov <- sandwich::vcovCL(time_lm, cluster = dat$iso3c, type = "HC1")
+stopifnot(max(abs(coef(time_lm)[vars] - coef(models$TWFE))) < 1e-8)
+time_years <- as.integer(levels(dat$year_factor))
+time_terms <- paste0("year_factor", time_years[-1L])
+time_coef <- coef(time_lm)
+time_df <- length(unique(dat$iso3c)) - 1L
+tcrit <- qt(.975, df = time_df)
+eff_df <- data.frame(year = time_years, estimate = 0, cluster_se = NA_real_,
+                     p_value = NA_real_, lower_95 = NA_real_, upper_95 = NA_real_)
+for (j in seq_along(time_terms)) {
+  term <- time_terms[j]
+  est <- unname(time_coef[term])
+  se <- sqrt(time_vcov[term, term])
+  pval <- 2 * pt(-abs(est / se), df = time_df)
+  eff_df[j + 1L, c("estimate", "cluster_se", "p_value", "lower_95", "upper_95")] <-
+    c(est, se, pval, est - tcrit * se, est + tcrit * se)
+}
 write.csv(eff_df, file.path(out_dir, "Figures/Hinh_4.8_Hieu_ung_nam_TWFE_data.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 p <- ggplot(eff_df, aes(x = year, y = estimate)) +
   geom_hline(yintercept = 0, color = "grey55", linewidth = .45) +
+  geom_errorbar(data = subset(eff_df, year != 2015), aes(ymin = lower_95, ymax = upper_95),
+                width = .16, color = "#6B8795", linewidth = .55) +
   geom_line(color = "#245B78", linewidth = .9) + geom_point(color = "#245B78", size = 2.4) +
   scale_x_continuous(breaks = eff_df$year) +
-  labs(title = "Hiệu ứng năm trong mô hình TWFE", x = "Năm", y = "Hiệu ứng năm (2015 = 0)",
-       caption = "Nguồn: Ước lượng TWFE từ data_model_df; hiệu ứng năm chuẩn hóa theo năm 2015.") +
+  labs(title = "Hiệu ứng năm trong mô hình TWFE", x = "Năm", y = "Chênh lệch thất nghiệp có điều kiện (điểm %, 2015 = 0)",
+       caption = "Chấm: ước lượng năm so với 2015; vạch: khoảng tin cậy 95% với sai số chuẩn cụm quốc gia. Nguồn: data_model_df.") +
   theme_minimal(base_size = 12) + theme(plot.title = element_text(face = "bold"),
     axis.text.x = element_text(angle = 45, hjust = 1), panel.grid.minor = element_blank())
 ggsave(file.path(out_dir, "Figures/Hinh_4.8_Hieu_ung_nam_TWFE.png"), p, width = 9, height = 5.5, dpi = 300)
 
 # Narrative-ready key checks and a compact human-readable table.
 write.csv(sens_rows, file.path(out_dir, "Tables/Bang_4.7_Do_nhay_Low_chi_tiet.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+format_inference_table <- function(x) {
+  x$Estimate <- paste0(fmt(x$Estimate), stars(x$p_value))
+  x$Cluster_SE <- paste0("(", fmt(x$Cluster_SE), ")")
+  x$p_value <- ifelse(x$p_value < .0001, "<0.0001", fmt(x$p_value))
+  x
+}
+sens_print <- format_inference_table(sens_rows)
+interaction_print <- format_inference_table(data.frame(
+  Specification = int_rows$Specification, Variable = int_rows$Variable, Label = int_rows$Label,
+  Estimate = int_rows$Difference_Low_minus_Middle, Cluster_SE = int_rows$Cluster_SE,
+  p_value = int_rows$p_value, N = int_rows$N, Clusters = int_rows$Clusters, df = int_rows$df,
+  stringsAsFactors = FALSE))
 capture.output({
   cat("BẢNG 4.7. Độ nhạy nhóm thu nhập thấp và kiểm định tương tác Low–Middle\n")
-  cat("Các p-value mô hình Low dùng t(G-1); kiểm định tương tác dùng t(88) với 89 cụm quốc gia.\n\n")
+  cat("Các p-value mô hình Low dùng t(G-1). Tương tác dùng t(88), 89 cụm. Đặc tả chính cho phép hiệu ứng năm khác theo nhóm, khớp Bảng 4.5; đặc tả hiệu ứng năm chung là đối chiếu.\n\n")
   cat("Phần A. Kiểm tra độ nhạy nhóm Low\n")
-  print(sens_rows, row.names = FALSE)
+  print(sens_print, row.names = FALSE)
   cat("\nPhần B. Kiểm định tương tác Low trừ Middle\n")
-  print(int_rows, row.names = FALSE)
+  print(interaction_print, row.names = FALSE)
 }, file = file.path(out_dir, "Tables/Bang_4.7_Do_nhay_Low_va_Tuong_tac.txt"))
-save(int_model, int_vc, int_ct, lowfits, table44, table47, eff_df,
+save(int_separate_year_model, int_common_model, int_rows_separate_year, int_rows_common_year,
+     lowfits, table44, table47, time_lm, time_vcov, eff_df,
      file = file.path(out_dir, "Handoff/Dung_GD3_outputs.RData"))
 
 cat("Created outputs under: ", out_dir, "\n", sep = "")

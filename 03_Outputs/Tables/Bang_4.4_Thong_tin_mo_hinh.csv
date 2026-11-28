@@ -1,0 +1,6 @@
+"Statistic","FEM","TWFE"
+"Observations","916","916"
+"Country clusters","89","89"
+"Within R-squared","0.1421","0.0839"
+"Country effects","Yes","Yes"
+"Year effects","No","Yes"

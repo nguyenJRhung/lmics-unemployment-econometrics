@@ -1,0 +1,36 @@
+"Specification","Variable","Label","Estimate","Cluster_SE","p_value","N","Clusters","df"
+"Low_baseline_G13","lag_GDP_growth","Tăng trưởng GDP (t-1)",-0.057546047047638,0.0290150100502377,0.0706915409158157,128,13,12
+"Low_baseline_G13","lag_Inflation","Lạm phát CPI (t-1)",-0.0196475352442759,0.00223042483749833,1.38418689212518e-06,128,13,12
+"Low_baseline_G13","lag_FDI","FDI ròng (% GDP, t-1)",0.00357795568111714,0.0399353716094028,0.930088128068867,128,13,12
+"Low_baseline_G13","lag_Trade","Độ mở thương mại (% GDP, t-1)",-0.00631343336750104,0.0096424208392401,0.524976674861539,128,13,12
+"Low_baseline_G13","lag_Female_LFPR","Tham gia LLLĐ nữ (t-1)",-0.0246007055466643,0.0516683135520382,0.64253490713743,128,13,12
+"Low_baseline_G13","lag_Credit_private","Tín dụng tư nhân (% GDP, t-1)",-0.104777464958128,0.0707314965105044,0.164290463251406,128,13,12
+"Low_baseline_G13","lag_log_GDP_pc","Log GDP bình quân đầu người (t-1)",0.863259387435838,0.942905862637029,0.37794383747461,128,13,12
+"Low_calendar_valid_excl_GMB2017","lag_GDP_growth","Tăng trưởng GDP (t-1)",-0.0614791111104527,0.032556244114073,0.0833801424692801,127,13,12
+"Low_calendar_valid_excl_GMB2017","lag_Inflation","Lạm phát CPI (t-1)",-0.0196808002799133,0.00227262591731495,1.65512543512215e-06,127,13,12
+"Low_calendar_valid_excl_GMB2017","lag_FDI","FDI ròng (% GDP, t-1)",-0.000419108207391122,0.0435838974859789,0.992485579455526,127,13,12
+"Low_calendar_valid_excl_GMB2017","lag_Trade","Độ mở thương mại (% GDP, t-1)",-0.00564693793068359,0.00956898913991585,0.566051341622108,127,13,12
+"Low_calendar_valid_excl_GMB2017","lag_Female_LFPR","Tham gia LLLĐ nữ (t-1)",-0.0235058806867189,0.0521616666464238,0.660286533569195,127,13,12
+"Low_calendar_valid_excl_GMB2017","lag_Credit_private","Tín dụng tư nhân (% GDP, t-1)",-0.101800290952015,0.0734101363728549,0.190744444431915,127,13,12
+"Low_calendar_valid_excl_GMB2017","lag_log_GDP_pc","Log GDP bình quân đầu người (t-1)",0.821411916971058,0.982465383997992,0.419451370063383,127,13,12
+"Low_winsor_fullsample_q99","lag_GDP_growth","Tăng trưởng GDP (t-1)",-0.0536556631605967,0.0277824582767093,0.0774093569802651,128,13,12
+"Low_winsor_fullsample_q99","lag_Inflation","Lạm phát CPI (t-1)",-0.0388609554790124,0.0141779277574896,0.0178999161540209,128,13,12
+"Low_winsor_fullsample_q99","lag_FDI","FDI ròng (% GDP, t-1)",0.0132500936958295,0.0468972452039666,0.782347821998439,128,13,12
+"Low_winsor_fullsample_q99","lag_Trade","Độ mở thương mại (% GDP, t-1)",0.0135368956715968,0.0187400132008422,0.483917882533989,128,13,12
+"Low_winsor_fullsample_q99","lag_Female_LFPR","Tham gia LLLĐ nữ (t-1)",0.00316846436439534,0.0549443294302429,0.954963159402028,128,13,12
+"Low_winsor_fullsample_q99","lag_Credit_private","Tín dụng tư nhân (% GDP, t-1)",-0.0728991065765627,0.0916789218596988,0.441966638079184,128,13,12
+"Low_winsor_fullsample_q99","lag_log_GDP_pc","Log GDP bình quân đầu người (t-1)",1.79898114551647,1.39881408117323,0.222677877464529,128,13,12
+"Low_inflation_le_100","lag_GDP_growth","Tăng trưởng GDP (t-1)",-0.056575856156069,0.0279595283514829,0.0658789784573108,126,13,12
+"Low_inflation_le_100","lag_Inflation","Lạm phát CPI (t-1)",-0.027206734600234,0.0108118696549017,0.0270888456594721,126,13,12
+"Low_inflation_le_100","lag_FDI","FDI ròng (% GDP, t-1)",0.00398401257291161,0.0399814621144621,0.922270331277392,126,13,12
+"Low_inflation_le_100","lag_Trade","Độ mở thương mại (% GDP, t-1)",-0.00538305311968529,0.0103978207758518,0.614071376361063,126,13,12
+"Low_inflation_le_100","lag_Female_LFPR","Tham gia LLLĐ nữ (t-1)",-0.0231002148162791,0.0518063879846494,0.663611647092459,126,13,12
+"Low_inflation_le_100","lag_Credit_private","Tín dụng tư nhân (% GDP, t-1)",-0.100744408278588,0.0695470493025784,0.173077267407983,126,13,12
+"Low_inflation_le_100","lag_log_GDP_pc","Log GDP bình quân đầu người (t-1)",0.611048885835994,1.14299818296753,0.602689946735949,126,13,12
+"Low_excluding_Sudan","lag_GDP_growth","Tăng trưởng GDP (t-1)",-0.0787185231733996,0.0300335779575052,0.0237854269297074,120,12,11
+"Low_excluding_Sudan","lag_Inflation","Lạm phát CPI (t-1)",-0.0259226250325147,0.0102844429039143,0.028446824701539,120,12,11
+"Low_excluding_Sudan","lag_FDI","FDI ròng (% GDP, t-1)",0.010825039501193,0.0385406242641544,0.784020083871205,120,12,11
+"Low_excluding_Sudan","lag_Trade","Độ mở thương mại (% GDP, t-1)",-0.00443020308673196,0.0112357202441895,0.700899085921268,120,12,11
+"Low_excluding_Sudan","lag_Female_LFPR","Tham gia LLLĐ nữ (t-1)",-0.0199193023838698,0.0503104343025876,0.69972969498418,120,12,11
+"Low_excluding_Sudan","lag_Credit_private","Tín dụng tư nhân (% GDP, t-1)",-0.0943817206391782,0.0627064498894457,0.160451141607392,120,12,11
+"Low_excluding_Sudan","lag_log_GDP_pc","Log GDP bình quân đầu người (t-1)",-0.476364991079109,0.963301160407911,0.630671538712055,120,12,11

@@ -41,15 +41,15 @@ Kho lưu trữ tuân theo cây chuẩn `NCKH_LMICs_Unemployment/`:
 ```text
 lmics-unemployment-econometrics/
 ├── 01_Data/                         # Dữ liệu khóa sổ từ GĐ1–GĐ2 (8 tệp .csv/.xlsx/.RData)
-├── 02_Scripts/                      # Toàn bộ mã nguồn R từ GĐ1 đến GĐ3 (9 tệp .R)
+├── 02_Scripts/                      # Toàn bộ mã nguồn R từ GĐ1 đến GĐ3 (10 tệp .R)
 ├── 03_Outputs/
-│   ├── Tables/                      # 19 tệp bảng số liệu (Bảng 4.1–4.7, 5 kiểm định, VIF)
-│   ├── Figures/                     # 11 tệp biểu đồ 300 dpi + dữ liệu Hình 4.8
+│   ├── Tables/                      # 22 tệp bảng số liệu (Bảng 4.1–4.7, 5 kiểm định, VIF)
+│   ├── Figures/                     # 11 tệp biểu đồ 300 dpi + dữ liệu Hình 4.8 (đã hiệu chỉnh 28/11)
 │   ├── output_heatmap/              # 12 tệp ma trận tương quan Pearson/Spearman/Within & VIF
-│   └── Handoff_RData/               # 3 tệp .RData bàn giao nội bộ giữa các thành viên (B, C, D)
+│   └── Handoff_RData/               # 4 tệp .RData bàn giao nội bộ giữa các thành viên (B, C, D, Dung_GD3)
 └── 04_Docs/
     ├── GĐ2/                         # Kế hoạch, thu hoạch & giải trình GĐ2 (5 tệp .docx)
-    ├── GĐ3/                         # Kế hoạch, biên bản họp, bản thảo 5 chương & thu hoạch GĐ3 (8 tệp)
+    ├── GĐ3/                         # Kế hoạch, biên bản họp, bản thảo 5 chương & thu hoạch GĐ3 (9 tệp)
     └── GĐ4/                         # Kế hoạch nâng cấp GĐ4A–GĐ4B (hướng Tạp chí Q1–Q2) (4 tệp)
 ```
 
@@ -60,17 +60,17 @@ lmics-unemployment-econometrics/
 | **Bảng 4.1** | `Tables/Bang_4.1_Thong_ke_mo_ta.csv` (`.xlsx`) | Thống kê mô tả `N = 921` (Kim Chi) |
 | **Bảng 4.2** | `Tables/Bang_4.2_Baseline_stargazer.txt` (`.html`) & `Bang_4.2_So_sanh_FEM_Standard_vs_Cluster.csv` | `02_Hung_MoHinh_Baseline.R` |
 | **Bảng 4.3** | `Tables/Bang_Tom_tat_5_kiem_dinh.csv` (`.xlsx`) | `02_Hung_MoHinh_Baseline.R` |
-| **Bảng 4.4** | `Tables/Bang_4.4_Doi_chieu_FEM_vs_TWFE.txt` (`.csv`) | `05_Dung_GhepBang_Robustness_TWFE.R` |
+| **Bảng 4.4** | `Tables/Bang_4.4_Doi_chieu_FEM_vs_TWFE.txt` (`.csv`) & `Bang_4.4_Thong_tin_mo_hinh.csv` | `05_Dung_GhepBang_Robustness_TWFE.R` |
 | **Bảng 4.5** | `Tables/Bang_4.3_TWFE_Phan_nhom.txt` | `03_Dung_MoHinh_TWFE_PhanNhom.R` |
 | **Bảng 4.6** | `Tables/Bang_4.6_Robustness_Checks.txt` (`.csv/.xlsx/.html`) | `04_Hung_Robustness_Checks.R` |
-| **Bảng 4.7** | `Tables/Bang_4.7_Do_nhay_Low_va_Tuong_tac.csv` (`.txt`) | `05_Dung_GhepBang_Robustness_TWFE.R` |
-| **Hình 4.1 – 4.3** | `Figures/Hinh_4.1_Xu_huong_that_nghiep.png`, `Hinh_4.2_Phan_tan_Okun.png`, `Hinh_4.3_Phan_tan_Phillips.png` | Sản phẩm EDA (Kim Chi) |
-| **Hình 4.4** | `Figures/Hinh_4.4_Heatmap_tuong_quan.png` | `Heatmap_tuong_quan.R` (Kim Chi) |
+| **Bảng 4.7** | `Tables/Bang_4.7_Do_nhay_Low_va_Tuong_tac.csv` (`.txt`), `Bang_4.7_Do_nhay_Low_chi_tiet.csv`, `Bang_4.7_Kiem_dinh_tuong_tac.csv` | `05_Dung_GhepBang_Robustness_TWFE.R` |
+| **Hình 4.1 – 4.3** | `Figures/Hinh_4.1_Xu_huong_that_nghiep.png`, `Hinh_4.2_Phan_tan_Okun.png`, `Hinh_4.3_Phan_tan_Phillips.png` | `01_Chi_EDA_ThongKeMoTa.R` (Kim Chi) |
+| **Hình 4.4** | `Figures/Hinh_4.4_Heatmap_tuong_quan.png` | `01_Chi_EDA_ThongKeMoTa.R` / `Heatmap_tuong_quan.R` |
 | **Hình 4.5 – 4.7** | `Figures/Hinh_B1_So_sanh_OLS_REM_FEM.png`, `Hinh_B2_So_sanh_FEM_Standard_vs_ClusterSE.png`, `Hinh_B3_Chan_doan_khuyet_tat_FEM.png` | `02_Hung_MoHinh_Baseline.R` |
 | **Hình 4.8** | `Figures/Hinh_4.8_Hieu_ung_nam_TWFE.png` (`Hinh_4.8_Hieu_ung_nam_TWFE_data.csv`) | `05_Dung_GhepBang_Robustness_TWFE.R` |
 | **Hình R1 – R2** | `Figures/Hinh_R1_Robustness_6_kich_ban.png`, `Figures/Hinh_R2_Bay_SDN2022_va_DriscollKraay.png` | `04_Hung_Robustness_Checks.R` |
 
-> **Trạng thái tệp còn chờ bổ sung từ nhóm:** Script `01_Chi_EDA_ThongKeMoTa.R` cùng 2 bài thu hoạch GĐ3 (`Thu_hoach_GĐ3_KimChi.docx`, `Thu_hoach_GĐ3_HoangDung.docx`) hiện chưa được tải lên Drive của nhóm nên chưa có mặt trong đợt đồng bộ này.
+> **Trạng thái tệp còn chờ bổ sung từ nhóm:** Đã bổ sung `01_Chi_EDA_ThongKeMoTa.R` và `Thu_hoach_GĐ3_KimChi.docx`; hiện chỉ còn `Thu_hoach_GĐ3_HoangDung.docx` đang chờ hoàn tất trên Drive.
 
 ---
 
@@ -97,11 +97,11 @@ lmics-unemployment-econometrics/
   - **Phụ thuộc chéo (Pesaran CD):** Giảm **`87.1%`** khi bổ sung hiệu ứng cố định năm (từ `CD = 24.3238, p = 1.10e-130` ở FEM xuống `CD = 3.1258, p = 0.0018` ở TWFE). Cột `Driscoll–Kraay (vcovSCC)` chỉ mang tính tham khảo do $T = 11 \ll N = 89$ làm sai số chuẩn bị chệch giảm.
 - **Độ nhạy nhóm thu nhập thấp `Low` (`G = 13, df = 12`) & Tương tác `Low - Middle` (`Bảng 4.7`):**
   - Trong nhóm `Low` (`N = 128`), khi Winsorize ngưỡng `q99 = 50.4914`, sai số chuẩn của `lag_Inflation` giãn hơn 6 lần (`0.0022` $\to$ `0.0142`), cho thấy dấu `***` ban đầu bị chi phối bởi ngoại lai siêu lạm phát Sudan (`359.09%`). Khi loại bỏ Sudan (`Low_excluding_Sudan`, `N = 120, G = 12, df = 11`), `lag_GDP_growth` mạnh lên thành **`-0.0787**`** (`p = 0.0238`).
-  - Trong kiểm định tương tác `Low - Middle` (`N = 916, G = 89, df = 88`, mô hình gộp với hiệu ứng năm dùng chung), khác biệt cấu trúc rõ rệt nhất nằm ở **`lag_log_GDP_pc`** (**`+4.1046***`**, `SE = 1.1181, p = 0.000414`).
+  - Trong kiểm định tương tác `Low - Middle` (`N = 916, G = 89, df = 88`), đặc tả chính tách hiệu ứng năm theo nhóm thu nhập (`Separate year effects by income group`, khớp `100%` `Bảng 4.5`) cho thấy khác biệt cấu trúc rõ rệt nằm ở **`lag_log_GDP_pc`** (**`+3.3772***`**, `SE = 1.2606, p = 0.0088`) và **`lag_Inflation`** (**`-0.0225***`**, `SE = 0.0029, p < 0.0001`), biên ở `lag_Trade` (`+0.0263*, p = 0.0924`), còn `lag_GDP_growth` không có ý nghĩa (`-0.0439, p = 0.1616`). Đặc tả đối chiếu dùng chung hiệu ứng năm (`Common year effects`) cho `lag_log_GDP_pc = +4.1046***` (`p = 0.0004`).
 
-> ⚠️ **Ghi chú kỹ thuật quan trọng về `Hình 4.8` (`Hinh_4.8_Hieu_ung_nam_TWFE.png`):**
+> ✅ **Cập nhật kỹ thuật `Hình 4.8` (`Hinh_4.8_Hieu_ung_nam_TWFE.png`, bản chuẩn 28/11/2026):**
 >
-> Tệp `05_Dung_GhepBang_Robustness_TWFE.R`, `Hinh_4.8_Hieu_ung_nam_TWFE.png` và `Hinh_4.8_Hieu_ung_nam_TWFE_data.csv` trong kho lưu trữ hiện đang **giữ nguyên bản gốc GĐ3**. Cần lưu ý rằng hàm `plm::fixef(models$TWFE, effect = "time", type = "dfirst")` trên dữ liệu bảng không cân bằng (`N = 916`) gặp lỗi nội bộ về chọn mốc gốc (`2016` thay vì `2015`) và **dịch nhãn năm lùi đi 1 năm**: giá trị đỉnh cú sốc COVID-19 thực chất thuộc về năm **`2020`** (`+0.5138` so với `2015`, tương đương `+0.7994` so với `2016`), nhưng trên hình gốc đang bị gắn nhãn thành **`2019`**. Khi ước lượng biến giả năm trực tiếp bằng LSDV (`lm(... + factor(iso2c) + factor(year))`, gốc `2015 = 0`), hệ số đúng là `2019 = -0.3207` và `2020 = +0.5138`. Các bảng hồi quy chính (`Bảng 4.4`, `Bảng 4.5`, `Bảng 4.7`) không bị ảnh hưởng bởi lỗi trích xuất đồ thị này; `Hình 4.8` sẽ được hiệu chỉnh lại trong đầu GĐ4.
+> Bản mới của `05_Dung_GhepBang_Robustness_TWFE.R` đã khắc phục triệt để lỗi dịch nhãn năm trước đây của hàm `plm::fixef(..., effect = "time", type = "dfirst")` trên bảng không cân bằng bằng cách ước lượng trực tiếp LSDV/TWFE (`lm(... + factor(iso3c) + year_factor)`, chuẩn hóa `2015 = 0`, kèm khoảng tin cậy 95% dùng `vcovCL(..., type = "HC1")`, `df = 88`). Trên biểu đồ hiện tại, năm **`2019 = -0.3207`** và cú sốc đại dịch **COVID-19** đạt đỉnh rõ rệt tại năm **`2020 = +0.5138`** (nhảy **`+0.8345`** điểm % so với `2019`, khớp chặt với đỉnh thất nghiệp thô `+0.85` điểm % ở `Hình 4.1` và phần dư FEM `+0.77` điểm % ở `Hình 4.7`).
 
 ---
 
@@ -117,7 +117,7 @@ lmics-unemployment-econometrics/
 | :---: | :---: |
 | ![So sánh OLS REM FEM](03_Outputs/Figures/Hinh_B1_So_sanh_OLS_REM_FEM.png) | ![FEM Standard vs Cluster SE](03_Outputs/Figures/Hinh_B2_So_sanh_FEM_Standard_vs_ClusterSE.png) |
 
-| Chẩn đoán phần dư & Cú sốc COVID-19 (`Hình 4.7 / B3`) | Chuỗi hiệu ứng năm TWFE — Bản gốc GĐ3 (`Hình 4.8`) |
+| Chẩn đoán phần dư & Cú sốc COVID-19 (`Hình 4.7 / B3`) | Chuỗi hiệu ứng năm TWFE kèm KTC 95% (`Hình 4.8`) |
 | :---: | :---: |
 | ![Chẩn đoán khuyết tật FEM](03_Outputs/Figures/Hinh_B3_Chan_doan_khuyet_tat_FEM.png) | ![Hiệu ứng năm TWFE](03_Outputs/Figures/Hinh_4.8_Hieu_ung_nam_TWFE.png) |
 
@@ -139,13 +139,13 @@ install.packages(c("plm", "lmtest", "sandwich", "stargazer", "dplyr", "ggplot2",
 ### Thứ tự thực thi mã nguồn
 Từ thư mục gốc của dự án (chú ý cấu hình đường dẫn làm việc khớp với cấu trúc `01_Data/`, `02_Scripts/`, `03_Outputs/`):
 1. `02_Scripts/00_TienIch_XuatExcel.R` — Tiện ích xuất bảng `.csv`/`.xlsx`.
-2. `02_Scripts/Heatmap_tuong_quan.R` — Sinh ma trận tương quan, kiểm tra đa cộng tuyến `VIF` và `Hinh_4.4`.
+2. `02_Scripts/01_Chi_EDA_ThongKeMoTa.R` & `Heatmap_tuong_quan.R` — Thống kê mô tả (`Bảng 4.1`), biểu đồ EDA (`Hình 4.1–4.4`), ma trận tương quan và kiểm tra đa cộng tuyến `VIF`.
 3. `02_Scripts/02_Hung_MoHinh_Baseline.R` — Ước lượng OLS/REM/FEM, Cluster-SE, 5 kiểm định (`Bảng 4.2`, `4.3`, `Hinh_B1`–`B3`, `B_ban_giao`).
 4. `02_Scripts/03_Dung_MoHinh_TWFE_PhanNhom.R` — TWFE Toàn mẫu & `Low`/`Middle` (`Bảng 4.5`, `C_ban_giao`).
 5. `02_Scripts/04_Hung_Robustness_Checks.R` — 5 phép thử Robustness Toàn mẫu (`Bảng 4.6`, `Hinh_R1`, `Hinh_R2`, `D_ban_giao`).
-6. `02_Scripts/05_Dung_GhepBang_Robustness_TWFE.R` — Ghép `Bảng 4.4`, `Bảng 4.7` (độ nhạy `Low` & tương tác) và xuất `Hinh_4.8`.
+6. `02_Scripts/05_Dung_GhepBang_Robustness_TWFE.R` — Ghép `Bảng 4.4`, `Bảng 4.7` (độ nhạy `Low` & tương tác) và xuất `Hinh_4.8` kèm `Dung_GD3_outputs.RData`.
 
 ### Lộ trình phát triển Giai đoạn 4 (12/2026 – 05/2027)
 Chi tiết kế hoạch nâng cấp xem tại [04_Docs/GĐ4/Ke_Hoach_GD4_Chi_Tiet.md](04_Docs/GĐ4/Ke_Hoach_GD4_Chi_Tiet.md):
-- **GĐ4A (Chuẩn nghiệm thu xuất sắc NCKHSV TDTU):** Hiệu chỉnh `Hình 4.8`, kiểm định nghiệm đơn vị thế hệ 2 (*Pesaran CIPS*), Wild Cluster Bootstrap cho nhóm nhỏ (`G = 13`), Balanced sub-panel `2015–2024`, phân tích độ nhạy biến ẩn (`sensemakr`), kiểm chứng cơ chế phi chính thức/thanh niên (`SL.EMP.VULN.ZS`, `SL.UEM.1524.ZS`), `Region × Year FE`, Okun bất đối xứng và Local Projections IRF.
+- **GĐ4A (Chuẩn nghiệm thu xuất sắc NCKHSV TDTU):** Kiểm định nghiệm đơn vị thế hệ 2 (*Pesaran CIPS*), Wild Cluster Bootstrap cho nhóm nhỏ (`G = 13`), Balanced sub-panel `2015–2024`, phân tích độ nhạy biến ẩn (`sensemakr`), kiểm chứng cơ chế phi chính thức/thanh niên (`SL.EMP.VULN.ZS`, `SL.UEM.1524.ZS`), `Region × Year FE`, Okun bất đối xứng và Local Projections IRF.
 - **GĐ4B (Chuẩn xuất bản quốc tế):** Two-step System GMM (*Blundell–Bond 1998*, hiệu chỉnh *Windmeijer*), *Pesaran CCEP* xử lý triệt để phụ thuộc chéo, hoàn thiện bài báo IMRaD và gói tái lập `run_all.R`.
