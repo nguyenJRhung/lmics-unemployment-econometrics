@@ -12,17 +12,28 @@ suppressPackageStartupMessages({
   library(sandwich)
 })
 
-root <- normalizePath(getwd(), winslash = "/")
-if (!file.exists(file.path(root, "Data/01_Data/data_model_df.RData")) &&
-    file.exists(file.path(root, "../Data/01_Data/data_model_df.RData"))) {
-  root <- normalizePath(file.path(root, ".."), winslash = "/")
+find_project_root <- function(start = getwd()) {
+  candidates <- unique(normalizePath(file.path(start, c(".", "..", "../..")),
+                                     winslash = "/", mustWork = FALSE))
+  for (candidate in candidates) {
+    if (file.exists(file.path(candidate, "01_Data/data_model_df.RData"))) {
+      return(list(root = candidate, data_prefix = ""))
+    }
+    if (file.exists(file.path(candidate, "Data/01_Data/data_model_df.RData"))) {
+      return(list(root = candidate, data_prefix = "Data"))
+    }
+  }
+  stop("Cannot find project root (01_Data/data_model_df.RData) from: ", start)
 }
-input_dir <- file.path(root, "Working/Input")
-out_dir <- file.path(root, "Working/Output")
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-dir.create(file.path(out_dir, "Tables"), recursive = TRUE, showWarnings = FALSE)
-dir.create(file.path(out_dir, "Figures"), recursive = TRUE, showWarnings = FALSE)
-dir.create(file.path(out_dir, "Handoff"), recursive = TRUE, showWarnings = FALSE)
+proj <- find_project_root()
+base_dir <- if (nzchar(proj$data_prefix)) file.path(proj$root, proj$data_prefix) else proj$root
+output_dir <- file.path(base_dir, "03_Outputs")
+table_dir <- file.path(output_dir, "Tables")
+figure_dir <- file.path(output_dir, "Figures")
+handoff_dir <- file.path(output_dir, "Handoff_RData")
+dir.create(table_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(handoff_dir, recursive = TRUE, showWarnings = FALSE)
 
 load_env <- function(path) {
   if (!file.exists(path)) stop("Missing input: ", path)
@@ -30,10 +41,10 @@ load_env <- function(path) {
   load(path, envir = e)
   e
 }
-data_env <- load_env(file.path(root, "Data/01_Data/data_model_df.RData"))
-b_env <- load_env(file.path(root, "Data/03_Outputs/Handoff_RData/B_ban_giao_mo_hinh_baseline.RData"))
-c_env <- load_env(file.path(root, "Data/03_Outputs/Handoff_RData/C_ban_giao_TWFE_subsample.RData"))
-d_env <- load_env(file.path(input_dir, "D_ban_giao_robustness.rdata"))
+data_env <- load_env(file.path(base_dir, "01_Data/data_model_df.RData"))
+b_env <- load_env(file.path(handoff_dir, "B_ban_giao_mo_hinh_baseline.RData"))
+c_env <- load_env(file.path(handoff_dir, "C_ban_giao_TWFE_subsample.RData"))
+d_env <- load_env(file.path(handoff_dir, "D_ban_giao_robustness.RData"))
 
 dat <- as.data.frame(data_env$data_model_df)
 fml <- c_env$formula_model
@@ -72,10 +83,10 @@ meta44 <- data.frame(
   TWFE = c(nobs(models$TWFE), length(unique(plm::index(models$TWFE)[[1]])),
            fmt(summary(models$TWFE)$r.squared["rsq"]), "Yes", "Yes")
 )
-write.csv(table44, file.path(out_dir, "Tables/Bang_4.4_Doi_chieu_FEM_vs_TWFE.csv"), row.names = FALSE, fileEncoding = "UTF-8")
-write.csv(meta44, file.path(out_dir, "Tables/Bang_4.4_Thong_tin_mo_hinh.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+write.csv(table44, file.path(table_dir, "Bang_4.4_Doi_chieu_FEM_vs_TWFE.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+write.csv(meta44, file.path(table_dir, "Bang_4.4_Thong_tin_mo_hinh.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 capture.output({cat("BẢNG 4.4. Đối chiếu FEM một chiều và TWFE hai chiều\nSai số chuẩn vững Arellano HC1 theo cụm quốc gia trong ngoặc đơn.\n\n"); print(table44, row.names = FALSE); cat("\n"); print(meta44, row.names = FALSE)},
-               file = file.path(out_dir, "Tables/Bang_4.4_Doi_chieu_FEM_vs_TWFE.txt"))
+               file = file.path(table_dir, "Bang_4.4_Doi_chieu_FEM_vs_TWFE.txt"))
 
 # Bang 4.7: Low subsample sensitivity using small-cluster t reference (G - 1 df).
 low <- dat %>% filter(income == "Low income")
@@ -157,8 +168,8 @@ interaction_out <- data.frame(Panel = "Low minus Middle interaction", Specificat
   Cluster_SE = int_rows$Cluster_SE, p_value = int_rows$p_value, N = int_rows$N,
   Clusters = int_rows$Clusters, df = int_rows$df)
 table47 <- rbind(sens_out, interaction_out)
-write.csv(table47, file.path(out_dir, "Tables/Bang_4.7_Do_nhay_Low_va_Tuong_tac.csv"), row.names = FALSE, fileEncoding = "UTF-8")
-write.csv(int_rows, file.path(out_dir, "Tables/Bang_4.7_Kiem_dinh_tuong_tac.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+write.csv(table47, file.path(table_dir, "Bang_4.7_Do_nhay_Low_va_Tuong_tac.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+write.csv(int_rows, file.path(table_dir, "Bang_4.7_Kiem_dinh_tuong_tac.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 
 # Hinh 4.8: year-dummy effects relative to 2015 (zero).
 # The panel is unbalanced. Extracting separate year effects with fixef.plm()
@@ -185,7 +196,7 @@ for (j in seq_along(time_terms)) {
   eff_df[j + 1L, c("estimate", "cluster_se", "p_value", "lower_95", "upper_95")] <-
     c(est, se, pval, est - tcrit * se, est + tcrit * se)
 }
-write.csv(eff_df, file.path(out_dir, "Figures/Hinh_4.8_Hieu_ung_nam_TWFE_data.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+write.csv(eff_df, file.path(figure_dir, "Hinh_4.8_Hieu_ung_nam_TWFE_data.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 p <- ggplot(eff_df, aes(x = year, y = estimate)) +
   geom_hline(yintercept = 0, color = "grey55", linewidth = .45) +
   geom_errorbar(data = subset(eff_df, year != 2015), aes(ymin = lower_95, ymax = upper_95),
@@ -196,10 +207,10 @@ p <- ggplot(eff_df, aes(x = year, y = estimate)) +
        caption = "Chấm: ước lượng năm so với 2015; vạch: khoảng tin cậy 95% với sai số chuẩn cụm quốc gia. Nguồn: data_model_df.") +
   theme_minimal(base_size = 12) + theme(plot.title = element_text(face = "bold"),
     axis.text.x = element_text(angle = 45, hjust = 1), panel.grid.minor = element_blank())
-ggsave(file.path(out_dir, "Figures/Hinh_4.8_Hieu_ung_nam_TWFE.png"), p, width = 9, height = 5.5, dpi = 300)
+ggsave(file.path(figure_dir, "Hinh_4.8_Hieu_ung_nam_TWFE.png"), p, width = 9, height = 5.5, dpi = 300)
 
 # Narrative-ready key checks and a compact human-readable table.
-write.csv(sens_rows, file.path(out_dir, "Tables/Bang_4.7_Do_nhay_Low_chi_tiet.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+write.csv(sens_rows, file.path(table_dir, "Bang_4.7_Do_nhay_Low_chi_tiet.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 format_inference_table <- function(x) {
   x$Estimate <- paste0(fmt(x$Estimate), stars(x$p_value))
   x$Cluster_SE <- paste0("(", fmt(x$Cluster_SE), ")")
@@ -219,11 +230,11 @@ capture.output({
   print(sens_print, row.names = FALSE)
   cat("\nPhần B. Kiểm định tương tác Low trừ Middle\n")
   print(interaction_print, row.names = FALSE)
-}, file = file.path(out_dir, "Tables/Bang_4.7_Do_nhay_Low_va_Tuong_tac.txt"))
+}, file = file.path(table_dir, "Bang_4.7_Do_nhay_Low_va_Tuong_tac.txt"))
 save(int_separate_year_model, int_common_model, int_rows_separate_year, int_rows_common_year,
      lowfits, table44, table47, time_lm, time_vcov, eff_df,
-     file = file.path(out_dir, "Handoff/Dung_GD3_outputs.RData"))
+     file = file.path(handoff_dir, "Dung_GD3_outputs.RData"))
 
-cat("Created outputs under: ", out_dir, "\n", sep = "")
+cat("Created outputs under: ", output_dir, "\n", sep = "")
 cat("Bảng 4.4 rows: ", nrow(table44), "; Bảng 4.7 rows: ", nrow(table47),
     "; Figure years: ", min(eff_df$year), "–", max(eff_df$year), "\n", sep = "")

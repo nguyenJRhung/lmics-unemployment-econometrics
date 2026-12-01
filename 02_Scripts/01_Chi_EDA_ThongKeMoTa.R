@@ -82,7 +82,16 @@ rownames(bang_4_1) = NULL
 
 print(bang_4_1, row.names = FALSE)
 
-write.csv2(bang_4_1, file.path(thu_muc_bang, "Bang_4.1_Thong_ke_mo_ta.csv"), row.names = FALSE)
+if (file.exists("02_Scripts/00_TienIch_XuatExcel.R")) {
+  source("02_Scripts/00_TienIch_XuatExcel.R", encoding = "UTF-8")
+} else if (file.exists("00_TienIch_XuatExcel.R")) {
+  source("00_TienIch_XuatExcel.R", encoding = "UTF-8")
+}
+if (exists("ghi_csv_chuan")) {
+  ghi_csv_chuan(bang_4_1, file.path(thu_muc_bang, "Bang_4.1_Thong_ke_mo_ta.csv"), row_names = FALSE)
+} else {
+  write.csv(bang_4_1, file.path(thu_muc_bang, "Bang_4.1_Thong_ke_mo_ta.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+}
 getwd()
 
 
